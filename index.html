@@ -80,6 +80,26 @@
   .sku-brand{font-size:10px;color:#6b7280;margin-top:2px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
   .sku a{text-decoration:none;color:inherit;display:block}
 
+  .subtab.drill{color:#7c3aed;font-weight:600}
+  .subtab.drill.active{color:#5b21b6;border-bottom-color:#7c3aed}
+
+  .drill-head{font-size:12px;color:#6b7280;padding:6px 0 12px;border-bottom:1px solid #f3f4f6;margin-bottom:14px}
+  .drill-axis{margin-bottom:18px}
+  .drill-axis-title{font-size:13px;font-weight:700;color:#374151;margin-bottom:10px}
+  .drill-row{padding:10px 0;border-bottom:1px solid #f3f4f6}
+  .drill-row:last-child{border-bottom:none}
+  .drill-row.drill-rest{opacity:.55}
+  .drill-row-head{display:flex;justify-content:space-between;align-items:baseline;margin-bottom:4px}
+  .drill-name{font-size:14px;font-weight:600;color:#111827;text-transform:capitalize}
+  .drill-share{font-size:13px;font-weight:700;color:#7c3aed}
+  .drill-bar{height:5px;background:#f3f4f6;border-radius:3px;overflow:hidden;margin:4px 0}
+  .drill-bar-fill{height:100%;background:linear-gradient(90deg,#a78bfa,#7c3aed);transition:width .4s}
+  .drill-meta{font-size:11px;color:#6b7280;margin-top:4px}
+  .drill-badges{margin-left:8px;display:inline-flex;gap:4px}
+  .drill-badges .badge{font-size:10px;padding:2px 6px}
+  .drill-skus{display:grid;grid-template-columns:repeat(3,1fr);gap:6px;margin-top:8px}
+  .drill-skus .sku img{height:90px}
+
   .empty{padding:40px;text-align:center;color:#9ca3af;font-size:14px}
   @media (max-width:680px){
     .grid{grid-template-columns:1fr}
@@ -156,6 +176,7 @@
         <div class="subtab active" data-st="reason">Обоснование</div>
         <div class="subtab" data-st="season">Сезонность</div>
         <div class="subtab" data-st="skus">Топ артикулы</div>
+        <div class="subtab drill" data-st="second">🔍 Углубиться</div>
       </div>
 
       <div class="subtab-content active" data-st="reason">
@@ -212,6 +233,478 @@
         
         </div>
       </div>
+
+      
+      <div class="subtab-content" data-st="second">
+        <div class="drill-head">
+          Декомпозиция «палаццо» SS 24/25 · 164 SKU · 2577.0 M ₽
+        </div>
+
+        <div class="drill-axis">
+          <div class="drill-axis-title">🎨 По цвету</div>
+          
+          <div class="drill-row">
+            <div class="drill-row-head">
+              <div class="drill-name">черный</div>
+              <div class="drill-share">38.0%</div>
+            </div>
+            <div class="drill-bar"><div class="drill-bar-fill" style="width:38.0%"></div></div>
+            <div class="drill-meta">
+              978.3 M ₽ · 63 SKU · выр/арт 15 529 264 ₽
+              <span class="drill-badges"><span class="badge green">Лидер 38%</span><span class="badge red">Конкуренция</span></span>
+            </div>
+            
+            <div class="drill-skus">
+              
+              <a class="sku" href="https://www.wildberries.ru/catalog/328459887/detail.aspx" target="_blank" rel="noopener">
+                <img src="https://basket-20.wbbasket.ru/vol3284/part328459/328459887/images/big/1.webp" alt="" loading="lazy" onerror="this.style.display='none'">
+                <div class="sku-info"><div class="sku-rev">64.0 M ₽</div><div class="sku-brand">Lertyi</div></div>
+              </a>
+              
+              <a class="sku" href="https://www.wildberries.ru/catalog/347572169/detail.aspx" target="_blank" rel="noopener">
+                <img src="https://basket-20.wbbasket.ru/vol3475/part347572/347572169/images/big/1.webp" alt="" loading="lazy" onerror="this.style.display='none'">
+                <div class="sku-info"><div class="sku-rev">57.1 M ₽</div><div class="sku-brand">Musha Cay</div></div>
+              </a>
+              
+              <a class="sku" href="https://www.wildberries.ru/catalog/248952159/detail.aspx" target="_blank" rel="noopener">
+                <img src="https://basket-16.wbbasket.ru/vol2489/part248952/248952159/images/big/1.webp" alt="" loading="lazy" onerror="this.style.display='none'">
+                <div class="sku-info"><div class="sku-rev">49.2 M ₽</div><div class="sku-brand">LuboMilo</div></div>
+              </a>
+              
+            </div>
+            
+          </div>
+          
+          <div class="drill-row">
+            <div class="drill-row-head">
+              <div class="drill-name">белый/молочный</div>
+              <div class="drill-share">20.0%</div>
+            </div>
+            <div class="drill-bar"><div class="drill-bar-fill" style="width:20.0%"></div></div>
+            <div class="drill-meta">
+              515.2 M ₽ · 27 SKU · выр/арт 19 080 496 ₽
+              <span class="drill-badges"><span class="badge purple">Сильная доля 20%</span><span class="badge red">Конкуренция</span></span>
+            </div>
+            
+            <div class="drill-skus">
+              
+              <a class="sku" href="https://www.wildberries.ru/catalog/320735669/detail.aspx" target="_blank" rel="noopener">
+                <img src="https://basket-19.wbbasket.ru/vol3207/part320735/320735669/images/big/1.webp" alt="" loading="lazy" onerror="this.style.display='none'">
+                <div class="sku-info"><div class="sku-rev">73.2 M ₽</div><div class="sku-brand">LADY GIRL</div></div>
+              </a>
+              
+              <a class="sku" href="https://www.wildberries.ru/catalog/295752996/detail.aspx" target="_blank" rel="noopener">
+                <img src="https://basket-18.wbbasket.ru/vol2957/part295752/295752996/images/big/1.webp" alt="" loading="lazy" onerror="this.style.display='none'">
+                <div class="sku-info"><div class="sku-rev">43.5 M ₽</div><div class="sku-brand">—</div></div>
+              </a>
+              
+              <a class="sku" href="https://www.wildberries.ru/catalog/340024357/detail.aspx" target="_blank" rel="noopener">
+                <img src="https://basket-20.wbbasket.ru/vol3400/part340024/340024357/images/big/1.webp" alt="" loading="lazy" onerror="this.style.display='none'">
+                <div class="sku-info"><div class="sku-rev">36.4 M ₽</div><div class="sku-brand">—</div></div>
+              </a>
+              
+            </div>
+            
+          </div>
+          
+          <div class="drill-row">
+            <div class="drill-row-head">
+              <div class="drill-name">серый</div>
+              <div class="drill-share">12.9%</div>
+            </div>
+            <div class="drill-bar"><div class="drill-bar-fill" style="width:12.9%"></div></div>
+            <div class="drill-meta">
+              332.6 M ₽ · 21 SKU · выр/арт 15 837 541 ₽
+              <span class="drill-badges"><span class="badge purple">Сильная доля 13%</span><span class="badge red">Конкуренция</span></span>
+            </div>
+            
+            <div class="drill-skus">
+              
+              <a class="sku" href="https://www.wildberries.ru/catalog/305192528/detail.aspx" target="_blank" rel="noopener">
+                <img src="https://basket-18.wbbasket.ru/vol3051/part305192/305192528/images/big/1.webp" alt="" loading="lazy" onerror="this.style.display='none'">
+                <div class="sku-info"><div class="sku-rev">48.1 M ₽</div><div class="sku-brand">StreetStar</div></div>
+              </a>
+              
+              <a class="sku" href="https://www.wildberries.ru/catalog/225406972/detail.aspx" target="_blank" rel="noopener">
+                <img src="https://basket-15.wbbasket.ru/vol2254/part225406/225406972/images/big/1.webp" alt="" loading="lazy" onerror="this.style.display='none'">
+                <div class="sku-info"><div class="sku-rev">34.8 M ₽</div><div class="sku-brand">STILGA</div></div>
+              </a>
+              
+              <a class="sku" href="https://www.wildberries.ru/catalog/238299164/detail.aspx" target="_blank" rel="noopener">
+                <img src="https://basket-15.wbbasket.ru/vol2382/part238299/238299164/images/big/1.webp" alt="" loading="lazy" onerror="this.style.display='none'">
+                <div class="sku-info"><div class="sku-rev">34.2 M ₽</div><div class="sku-brand">Hot Collection</div></div>
+              </a>
+              
+            </div>
+            
+          </div>
+          
+          <div class="drill-row">
+            <div class="drill-row-head">
+              <div class="drill-name">бежевый</div>
+              <div class="drill-share">10.8%</div>
+            </div>
+            <div class="drill-bar"><div class="drill-bar-fill" style="width:10.8%"></div></div>
+            <div class="drill-meta">
+              278.7 M ₽ · 19 SKU · выр/арт 14 670 589 ₽
+              <span class="drill-badges"><span class="badge purple">Сильная доля 11%</span></span>
+            </div>
+            
+            <div class="drill-skus">
+              
+              <a class="sku" href="https://www.wildberries.ru/catalog/366440406/detail.aspx" target="_blank" rel="noopener">
+                <img src="https://basket-21.wbbasket.ru/vol3664/part366440/366440406/images/big/1.webp" alt="" loading="lazy" onerror="this.style.display='none'">
+                <div class="sku-info"><div class="sku-rev">36.6 M ₽</div><div class="sku-brand">—</div></div>
+              </a>
+              
+              <a class="sku" href="https://www.wildberries.ru/catalog/192236073/detail.aspx" target="_blank" rel="noopener">
+                <img src="https://basket-13.wbbasket.ru/vol1922/part192236/192236073/images/big/1.webp" alt="" loading="lazy" onerror="this.style.display='none'">
+                <div class="sku-info"><div class="sku-rev">35.0 M ₽</div><div class="sku-brand">—</div></div>
+              </a>
+              
+              <a class="sku" href="https://www.wildberries.ru/catalog/145736025/detail.aspx" target="_blank" rel="noopener">
+                <img src="https://basket-10.wbbasket.ru/vol1457/part145736/145736025/images/big/1.webp" alt="" loading="lazy" onerror="this.style.display='none'">
+                <div class="sku-info"><div class="sku-rev">34.4 M ₽</div><div class="sku-brand">LSL</div></div>
+              </a>
+              
+            </div>
+            
+          </div>
+          
+          <div class="drill-row">
+            <div class="drill-row-head">
+              <div class="drill-name">коричневый</div>
+              <div class="drill-share">10.6%</div>
+            </div>
+            <div class="drill-bar"><div class="drill-bar-fill" style="width:10.6%"></div></div>
+            <div class="drill-meta">
+              272.2 M ₽ · 18 SKU · выр/арт 15 120 721 ₽
+              <span class="drill-badges"><span class="badge purple">Сильная доля 11%</span></span>
+            </div>
+            
+            <div class="drill-skus">
+              
+              <a class="sku" href="https://www.wildberries.ru/catalog/275421688/detail.aspx" target="_blank" rel="noopener">
+                <img src="https://basket-17.wbbasket.ru/vol2754/part275421/275421688/images/big/1.webp" alt="" loading="lazy" onerror="this.style.display='none'">
+                <div class="sku-info"><div class="sku-rev">62.1 M ₽</div><div class="sku-brand">MOCCO</div></div>
+              </a>
+              
+              <a class="sku" href="https://www.wildberries.ru/catalog/244559233/detail.aspx" target="_blank" rel="noopener">
+                <img src="https://basket-16.wbbasket.ru/vol2445/part244559/244559233/images/big/1.webp" alt="" loading="lazy" onerror="this.style.display='none'">
+                <div class="sku-info"><div class="sku-rev">36.0 M ₽</div><div class="sku-brand">Keiris</div></div>
+              </a>
+              
+              <a class="sku" href="https://www.wildberries.ru/catalog/259380664/detail.aspx" target="_blank" rel="noopener">
+                <img src="https://basket-16.wbbasket.ru/vol2593/part259380/259380664/images/big/1.webp" alt="" loading="lazy" onerror="this.style.display='none'">
+                <div class="sku-info"><div class="sku-rev">29.5 M ₽</div><div class="sku-brand">Tiara Dress</div></div>
+              </a>
+              
+            </div>
+            
+          </div>
+          
+          <div class="drill-row">
+            <div class="drill-row-head">
+              <div class="drill-name">сливочный</div>
+              <div class="drill-share">1.1%</div>
+            </div>
+            <div class="drill-bar"><div class="drill-bar-fill" style="width:1.1%"></div></div>
+            <div class="drill-meta">
+              29.2 M ₽ · 1 SKU · выр/арт 29 218 389 ₽
+              
+            </div>
+            
+            <div class="drill-skus">
+              
+              <a class="sku" href="https://www.wildberries.ru/catalog/391596776/detail.aspx" target="_blank" rel="noopener">
+                <img src="https://basket-22.wbbasket.ru/vol3915/part391596/391596776/images/big/1.webp" alt="" loading="lazy" onerror="this.style.display='none'">
+                <div class="sku-info"><div class="sku-rev">29.2 M ₽</div><div class="sku-brand">—</div></div>
+              </a>
+              
+            </div>
+            
+          </div>
+          
+          <div class="drill-row">
+            <div class="drill-row-head">
+              <div class="drill-name">васильковый</div>
+              <div class="drill-share">1.1%</div>
+            </div>
+            <div class="drill-bar"><div class="drill-bar-fill" style="width:1.1%"></div></div>
+            <div class="drill-meta">
+              28.2 M ₽ · 1 SKU · выр/арт 28 198 299 ₽
+              
+            </div>
+            
+            <div class="drill-skus">
+              
+              <a class="sku" href="https://www.wildberries.ru/catalog/245485466/detail.aspx" target="_blank" rel="noopener">
+                <img src="https://basket-16.wbbasket.ru/vol2454/part245485/245485466/images/big/1.webp" alt="" loading="lazy" onerror="this.style.display='none'">
+                <div class="sku-info"><div class="sku-rev">28.2 M ₽</div><div class="sku-brand">—</div></div>
+              </a>
+              
+            </div>
+            
+          </div>
+          
+          <div class="drill-row drill-rest">
+            <div class="drill-row-head">
+              <div class="drill-name">прочее</div>
+              <div class="drill-share">5.5%</div>
+            </div>
+            <div class="drill-bar"><div class="drill-bar-fill" style="width:5.5%"></div></div>
+            <div class="drill-meta">
+              142.6 M ₽ · 14 SKU · выр/арт 10 183 804 ₽
+              
+            </div>
+            
+          </div>
+          
+        </div>
+
+        <div class="drill-axis">
+          <div class="drill-axis-title">🧵 По материалу</div>
+          
+          <div class="drill-row">
+            <div class="drill-row-head">
+              <div class="drill-name">полиэстер</div>
+              <div class="drill-share">34.3%</div>
+            </div>
+            <div class="drill-bar"><div class="drill-bar-fill" style="width:34.3%"></div></div>
+            <div class="drill-meta">
+              882.7 M ₽ · 51 SKU · выр/арт 17 307 419 ₽
+              <span class="drill-badges"><span class="badge green">Лидер 34%</span><span class="badge red">Конкуренция</span></span>
+            </div>
+            
+            <div class="drill-skus">
+              
+              <a class="sku" href="https://www.wildberries.ru/catalog/320735669/detail.aspx" target="_blank" rel="noopener">
+                <img src="https://basket-19.wbbasket.ru/vol3207/part320735/320735669/images/big/1.webp" alt="" loading="lazy" onerror="this.style.display='none'">
+                <div class="sku-info"><div class="sku-rev">73.2 M ₽</div><div class="sku-brand">LADY GIRL</div></div>
+              </a>
+              
+              <a class="sku" href="https://www.wildberries.ru/catalog/347572169/detail.aspx" target="_blank" rel="noopener">
+                <img src="https://basket-20.wbbasket.ru/vol3475/part347572/347572169/images/big/1.webp" alt="" loading="lazy" onerror="this.style.display='none'">
+                <div class="sku-info"><div class="sku-rev">57.1 M ₽</div><div class="sku-brand">Musha Cay</div></div>
+              </a>
+              
+              <a class="sku" href="https://www.wildberries.ru/catalog/295752996/detail.aspx" target="_blank" rel="noopener">
+                <img src="https://basket-18.wbbasket.ru/vol2957/part295752/295752996/images/big/1.webp" alt="" loading="lazy" onerror="this.style.display='none'">
+                <div class="sku-info"><div class="sku-rev">43.5 M ₽</div><div class="sku-brand">—</div></div>
+              </a>
+              
+            </div>
+            
+          </div>
+          
+          <div class="drill-row">
+            <div class="drill-row-head">
+              <div class="drill-name">вискоза</div>
+              <div class="drill-share">29.5%</div>
+            </div>
+            <div class="drill-bar"><div class="drill-bar-fill" style="width:29.5%"></div></div>
+            <div class="drill-meta">
+              759.4 M ₽ · 47 SKU · выр/арт 16 157 053 ₽
+              <span class="drill-badges"><span class="badge green">Лидер 29%</span><span class="badge red">Конкуренция</span></span>
+            </div>
+            
+            <div class="drill-skus">
+              
+              <a class="sku" href="https://www.wildberries.ru/catalog/328459887/detail.aspx" target="_blank" rel="noopener">
+                <img src="https://basket-20.wbbasket.ru/vol3284/part328459/328459887/images/big/1.webp" alt="" loading="lazy" onerror="this.style.display='none'">
+                <div class="sku-info"><div class="sku-rev">64.0 M ₽</div><div class="sku-brand">Lertyi</div></div>
+              </a>
+              
+              <a class="sku" href="https://www.wildberries.ru/catalog/248952159/detail.aspx" target="_blank" rel="noopener">
+                <img src="https://basket-16.wbbasket.ru/vol2489/part248952/248952159/images/big/1.webp" alt="" loading="lazy" onerror="this.style.display='none'">
+                <div class="sku-info"><div class="sku-rev">49.2 M ₽</div><div class="sku-brand">LuboMilo</div></div>
+              </a>
+              
+              <a class="sku" href="https://www.wildberries.ru/catalog/271612137/detail.aspx" target="_blank" rel="noopener">
+                <img src="https://basket-17.wbbasket.ru/vol2716/part271612/271612137/images/big/1.webp" alt="" loading="lazy" onerror="this.style.display='none'">
+                <div class="sku-info"><div class="sku-rev">42.5 M ₽</div><div class="sku-brand">MYVIBE</div></div>
+              </a>
+              
+            </div>
+            
+          </div>
+          
+          <div class="drill-row">
+            <div class="drill-row-head">
+              <div class="drill-name">хлопок</div>
+              <div class="drill-share">20.8%</div>
+            </div>
+            <div class="drill-bar"><div class="drill-bar-fill" style="width:20.8%"></div></div>
+            <div class="drill-meta">
+              535.0 M ₽ · 35 SKU · выр/арт 15 287 079 ₽
+              <span class="drill-badges"><span class="badge purple">Сильная доля 21%</span><span class="badge red">Конкуренция</span></span>
+            </div>
+            
+            <div class="drill-skus">
+              
+              <a class="sku" href="https://www.wildberries.ru/catalog/275421688/detail.aspx" target="_blank" rel="noopener">
+                <img src="https://basket-17.wbbasket.ru/vol2754/part275421/275421688/images/big/1.webp" alt="" loading="lazy" onerror="this.style.display='none'">
+                <div class="sku-info"><div class="sku-rev">62.1 M ₽</div><div class="sku-brand">MOCCO</div></div>
+              </a>
+              
+              <a class="sku" href="https://www.wildberries.ru/catalog/305192528/detail.aspx" target="_blank" rel="noopener">
+                <img src="https://basket-18.wbbasket.ru/vol3051/part305192/305192528/images/big/1.webp" alt="" loading="lazy" onerror="this.style.display='none'">
+                <div class="sku-info"><div class="sku-rev">48.1 M ₽</div><div class="sku-brand">StreetStar</div></div>
+              </a>
+              
+              <a class="sku" href="https://www.wildberries.ru/catalog/370511590/detail.aspx" target="_blank" rel="noopener">
+                <img src="https://basket-22.wbbasket.ru/vol3705/part370511/370511590/images/big/1.webp" alt="" loading="lazy" onerror="this.style.display='none'">
+                <div class="sku-info"><div class="sku-rev">36.9 M ₽</div><div class="sku-brand">—</div></div>
+              </a>
+              
+            </div>
+            
+          </div>
+          
+          <div class="drill-row">
+            <div class="drill-row-head">
+              <div class="drill-name">лен</div>
+              <div class="drill-share">6.4%</div>
+            </div>
+            <div class="drill-bar"><div class="drill-bar-fill" style="width:6.4%"></div></div>
+            <div class="drill-meta">
+              163.9 M ₽ · 12 SKU · выр/арт 13 659 110 ₽
+              
+            </div>
+            
+            <div class="drill-skus">
+              
+              <a class="sku" href="https://www.wildberries.ru/catalog/192236073/detail.aspx" target="_blank" rel="noopener">
+                <img src="https://basket-13.wbbasket.ru/vol1922/part192236/192236073/images/big/1.webp" alt="" loading="lazy" onerror="this.style.display='none'">
+                <div class="sku-info"><div class="sku-rev">35.0 M ₽</div><div class="sku-brand">—</div></div>
+              </a>
+              
+              <a class="sku" href="https://www.wildberries.ru/catalog/140830770/detail.aspx" target="_blank" rel="noopener">
+                <img src="https://basket-10.wbbasket.ru/vol1408/part140830/140830770/images/big/1.webp" alt="" loading="lazy" onerror="this.style.display='none'">
+                <div class="sku-info"><div class="sku-rev">20.6 M ₽</div><div class="sku-brand">—</div></div>
+              </a>
+              
+              <a class="sku" href="https://www.wildberries.ru/catalog/160987207/detail.aspx" target="_blank" rel="noopener">
+                <img src="https://basket-11.wbbasket.ru/vol1609/part160987/160987207/images/big/1.webp" alt="" loading="lazy" onerror="this.style.display='none'">
+                <div class="sku-info"><div class="sku-rev">19.0 M ₽</div><div class="sku-brand">—</div></div>
+              </a>
+              
+            </div>
+            
+          </div>
+          
+          <div class="drill-row">
+            <div class="drill-row-head">
+              <div class="drill-name">эластан</div>
+              <div class="drill-share">2.8%</div>
+            </div>
+            <div class="drill-bar"><div class="drill-bar-fill" style="width:2.8%"></div></div>
+            <div class="drill-meta">
+              72.5 M ₽ · 6 SKU · выр/арт 12 087 290 ₽
+              
+            </div>
+            
+            <div class="drill-skus">
+              
+              <a class="sku" href="https://www.wildberries.ru/catalog/271703577/detail.aspx" target="_blank" rel="noopener">
+                <img src="https://basket-17.wbbasket.ru/vol2717/part271703/271703577/images/big/1.webp" alt="" loading="lazy" onerror="this.style.display='none'">
+                <div class="sku-info"><div class="sku-rev">24.9 M ₽</div><div class="sku-brand">—</div></div>
+              </a>
+              
+              <a class="sku" href="https://www.wildberries.ru/catalog/244998845/detail.aspx" target="_blank" rel="noopener">
+                <img src="https://basket-16.wbbasket.ru/vol2449/part244998/244998845/images/big/1.webp" alt="" loading="lazy" onerror="this.style.display='none'">
+                <div class="sku-info"><div class="sku-rev">16.1 M ₽</div><div class="sku-brand">Main code</div></div>
+              </a>
+              
+              <a class="sku" href="https://www.wildberries.ru/catalog/332636976/detail.aspx" target="_blank" rel="noopener">
+                <img src="https://basket-20.wbbasket.ru/vol3326/part332636/332636976/images/big/1.webp" alt="" loading="lazy" onerror="this.style.display='none'">
+                <div class="sku-info"><div class="sku-rev">13.9 M ₽</div><div class="sku-brand">—</div></div>
+              </a>
+              
+            </div>
+            
+          </div>
+          
+          <div class="drill-row">
+            <div class="drill-row-head">
+              <div class="drill-name">не определено</div>
+              <div class="drill-share">2.0%</div>
+            </div>
+            <div class="drill-bar"><div class="drill-bar-fill" style="width:2.0%"></div></div>
+            <div class="drill-meta">
+              51.5 M ₽ · 5 SKU · выр/арт 10 309 768 ₽
+              
+            </div>
+            
+            <div class="drill-skus">
+              
+              <a class="sku" href="https://www.wildberries.ru/catalog/273872691/detail.aspx" target="_blank" rel="noopener">
+                <img src="https://basket-17.wbbasket.ru/vol2738/part273872/273872691/images/big/1.webp" alt="" loading="lazy" onerror="this.style.display='none'">
+                <div class="sku-info"><div class="sku-rev">16.1 M ₽</div><div class="sku-brand">FLOY</div></div>
+              </a>
+              
+              <a class="sku" href="https://www.wildberries.ru/catalog/251339980/detail.aspx" target="_blank" rel="noopener">
+                <img src="https://basket-16.wbbasket.ru/vol2513/part251339/251339980/images/big/1.webp" alt="" loading="lazy" onerror="this.style.display='none'">
+                <div class="sku-info"><div class="sku-rev">10.1 M ₽</div><div class="sku-brand">FLOY</div></div>
+              </a>
+              
+              <a class="sku" href="https://www.wildberries.ru/catalog/251339975/detail.aspx" target="_blank" rel="noopener">
+                <img src="https://basket-16.wbbasket.ru/vol2513/part251339/251339975/images/big/1.webp" alt="" loading="lazy" onerror="this.style.display='none'">
+                <div class="sku-info"><div class="sku-rev">9.5 M ₽</div><div class="sku-brand">FLOY</div></div>
+              </a>
+              
+            </div>
+            
+          </div>
+          
+          <div class="drill-row">
+            <div class="drill-row-head">
+              <div class="drill-name">шерсть</div>
+              <div class="drill-share">1.5%</div>
+            </div>
+            <div class="drill-bar"><div class="drill-bar-fill" style="width:1.5%"></div></div>
+            <div class="drill-meta">
+              38.4 M ₽ · 3 SKU · выр/арт 12 806 341 ₽
+              
+            </div>
+            
+            <div class="drill-skus">
+              
+              <a class="sku" href="https://www.wildberries.ru/catalog/344109744/detail.aspx" target="_blank" rel="noopener">
+                <img src="https://basket-20.wbbasket.ru/vol3441/part344109/344109744/images/big/1.webp" alt="" loading="lazy" onerror="this.style.display='none'">
+                <div class="sku-info"><div class="sku-rev">22.9 M ₽</div><div class="sku-brand">—</div></div>
+              </a>
+              
+              <a class="sku" href="https://www.wildberries.ru/catalog/351200213/detail.aspx" target="_blank" rel="noopener">
+                <img src="https://basket-21.wbbasket.ru/vol3512/part351200/351200213/images/big/1.webp" alt="" loading="lazy" onerror="this.style.display='none'">
+                <div class="sku-info"><div class="sku-rev">9.7 M ₽</div><div class="sku-brand">—</div></div>
+              </a>
+              
+              <a class="sku" href="https://www.wildberries.ru/catalog/275429575/detail.aspx" target="_blank" rel="noopener">
+                <img src="https://basket-17.wbbasket.ru/vol2754/part275429/275429575/images/big/1.webp" alt="" loading="lazy" onerror="this.style.display='none'">
+                <div class="sku-info"><div class="sku-rev">5.8 M ₽</div><div class="sku-brand">—</div></div>
+              </a>
+              
+            </div>
+            
+          </div>
+          
+          <div class="drill-row drill-rest">
+            <div class="drill-row-head">
+              <div class="drill-name">прочее</div>
+              <div class="drill-share">2.9%</div>
+            </div>
+            <div class="drill-bar"><div class="drill-bar-fill" style="width:2.9%"></div></div>
+            <div class="drill-meta">
+              73.5 M ₽ · 5 SKU · выр/арт 14 700 197 ₽
+              
+            </div>
+            
+          </div>
+          
+        </div>
+      </div>
+      
     </article>
   
     <article class="card" data-priority="P1" data-niche="бананы">
@@ -268,6 +761,7 @@
         <div class="subtab active" data-st="reason">Обоснование</div>
         <div class="subtab" data-st="season">Сезонность</div>
         <div class="subtab" data-st="skus">Топ артикулы</div>
+        
       </div>
 
       <div class="subtab-content active" data-st="reason">
@@ -324,6 +818,8 @@
         
         </div>
       </div>
+
+      
     </article>
   
     <article class="card" data-priority="P1" data-niche="клеш">
@@ -380,6 +876,7 @@
         <div class="subtab active" data-st="reason">Обоснование</div>
         <div class="subtab" data-st="season">Сезонность</div>
         <div class="subtab" data-st="skus">Топ артикулы</div>
+        
       </div>
 
       <div class="subtab-content active" data-st="reason">
@@ -436,6 +933,8 @@
         
         </div>
       </div>
+
+      
     </article>
   
     <article class="card" data-priority="P1" data-niche="прямые">
@@ -492,6 +991,7 @@
         <div class="subtab active" data-st="reason">Обоснование</div>
         <div class="subtab" data-st="season">Сезонность</div>
         <div class="subtab" data-st="skus">Топ артикулы</div>
+        
       </div>
 
       <div class="subtab-content active" data-st="reason">
@@ -548,6 +1048,8 @@
         
         </div>
       </div>
+
+      
     </article>
   
     <article class="card" data-priority="P1" data-niche="зауженные">
@@ -604,6 +1106,7 @@
         <div class="subtab active" data-st="reason">Обоснование</div>
         <div class="subtab" data-st="season">Сезонность</div>
         <div class="subtab" data-st="skus">Топ артикулы</div>
+        
       </div>
 
       <div class="subtab-content active" data-st="reason">
@@ -660,6 +1163,8 @@
         
         </div>
       </div>
+
+      
     </article>
   
     <article class="card" data-priority="P1" data-niche="клеш-с-разрезами">
@@ -716,6 +1221,7 @@
         <div class="subtab active" data-st="reason">Обоснование</div>
         <div class="subtab" data-st="season">Сезонность</div>
         <div class="subtab" data-st="skus">Топ артикулы</div>
+        
       </div>
 
       <div class="subtab-content active" data-st="reason">
@@ -756,6 +1262,8 @@
         
         </div>
       </div>
+
+      
     </article>
   
     <article class="card" data-priority="P2" data-niche="джоггеры">
@@ -812,6 +1320,7 @@
         <div class="subtab active" data-st="reason">Обоснование</div>
         <div class="subtab" data-st="season">Сезонность</div>
         <div class="subtab" data-st="skus">Топ артикулы</div>
+        
       </div>
 
       <div class="subtab-content active" data-st="reason">
@@ -868,6 +1377,8 @@
         
         </div>
       </div>
+
+      
     </article>
   
     <article class="card" data-priority="P2" data-niche="парашюты">
@@ -924,6 +1435,7 @@
         <div class="subtab active" data-st="reason">Обоснование</div>
         <div class="subtab" data-st="season">Сезонность</div>
         <div class="subtab" data-st="skus">Топ артикулы</div>
+        
       </div>
 
       <div class="subtab-content active" data-st="reason">
@@ -980,6 +1492,8 @@
         
         </div>
       </div>
+
+      
     </article>
   
     <article class="card" data-priority="P2" data-niche="спортивные-трубы">
@@ -1036,6 +1550,7 @@
         <div class="subtab active" data-st="reason">Обоснование</div>
         <div class="subtab" data-st="season">Сезонность</div>
         <div class="subtab" data-st="skus">Топ артикулы</div>
+        
       </div>
 
       <div class="subtab-content active" data-st="reason">
@@ -1060,6 +1575,8 @@
         
         </div>
       </div>
+
+      
     </article>
   
     <article class="card" data-priority="P2" data-niche="скинни">
@@ -1116,6 +1633,7 @@
         <div class="subtab active" data-st="reason">Обоснование</div>
         <div class="subtab" data-st="season">Сезонность</div>
         <div class="subtab" data-st="skus">Топ артикулы</div>
+        
       </div>
 
       <div class="subtab-content active" data-st="reason">
@@ -1148,6 +1666,8 @@
         
         </div>
       </div>
+
+      
     </article>
   
     <article class="card" data-priority="P2" data-niche="шаровары">
@@ -1204,6 +1724,7 @@
         <div class="subtab active" data-st="reason">Обоснование</div>
         <div class="subtab" data-st="season">Сезонность</div>
         <div class="subtab" data-st="skus">Топ артикулы</div>
+        
       </div>
 
       <div class="subtab-content active" data-st="reason">
@@ -1228,6 +1749,8 @@
         
         </div>
       </div>
+
+      
     </article>
   
     <article class="card" data-priority="P3" data-niche="карго">
@@ -1284,6 +1807,7 @@
         <div class="subtab active" data-st="reason">Обоснование</div>
         <div class="subtab" data-st="season">Сезонность</div>
         <div class="subtab" data-st="skus">Топ артикулы</div>
+        
       </div>
 
       <div class="subtab-content active" data-st="reason">
@@ -1316,6 +1840,8 @@
         
         </div>
       </div>
+
+      
     </article>
   
     <article class="card" data-priority="P3" data-niche="трубы">
@@ -1372,6 +1898,7 @@
         <div class="subtab active" data-st="reason">Обоснование</div>
         <div class="subtab" data-st="season">Сезонность</div>
         <div class="subtab" data-st="skus">Топ артикулы</div>
+        
       </div>
 
       <div class="subtab-content active" data-st="reason">
@@ -1396,6 +1923,8 @@
         
         </div>
       </div>
+
+      
     </article>
   
     <article class="card" data-priority="" data-niche="прочее">
@@ -1452,6 +1981,7 @@
         <div class="subtab active" data-st="reason">Обоснование</div>
         <div class="subtab" data-st="season">Сезонность</div>
         <div class="subtab" data-st="skus">Топ артикулы</div>
+        
       </div>
 
       <div class="subtab-content active" data-st="reason">
@@ -1508,6 +2038,8 @@
         
         </div>
       </div>
+
+      
     </article>
   
   </div>
