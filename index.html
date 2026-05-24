@@ -1,0 +1,1575 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="UTF-8">
+<title>Первое приближение · Брюки женские · SS 23/24 → SS 24/25</title>
+<script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.0/dist/chart.umd.min.js"></script>
+<style>
+  *{box-sizing:border-box;margin:0;padding:0}
+  body{font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,sans-serif;
+       background:#f5f7fa;color:#1f2937;line-height:1.5;padding:0 0 40px}
+  header{background:#fff;border-bottom:1px solid #e5e7eb;padding:24px 32px;position:sticky;top:0;z-index:100}
+  .h-title{font-size:22px;font-weight:700;color:#111827}
+  .h-sub{font-size:13px;color:#6b7280;margin-top:4px}
+  nav.tabs{display:flex;gap:6px;margin-top:16px;flex-wrap:wrap}
+  .tab{padding:8px 16px;border-radius:20px;cursor:pointer;font-size:13px;font-weight:500;
+       border:1px solid #e5e7eb;background:#fff;color:#4b5563;transition:all .15s}
+  .tab:hover{background:#f3f4f6}
+  .tab.active{background:#111827;color:#fff;border-color:#111827}
+  .tab .count{margin-left:6px;padding:1px 7px;border-radius:10px;font-size:11px;background:rgba(255,255,255,.2)}
+  .tab:not(.active) .count{background:#e5e7eb;color:#6b7280}
+
+  main{max-width:1280px;margin:0 auto;padding:24px 32px}
+  .grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(560px,1fr));gap:20px}
+
+  .card{background:#fff;border-radius:12px;padding:20px;border:1px solid #e5e7eb;
+        box-shadow:0 1px 3px rgba(0,0,0,.04);transition:box-shadow .2s}
+  .card:hover{box-shadow:0 4px 12px rgba(0,0,0,.08)}
+  .card[data-priority="P1"]{border-left:4px solid #10b981}
+  .card[data-priority="P2"]{border-left:4px solid #f59e0b}
+  .card[data-priority="P3"]{border-left:4px solid #ef4444}
+  .card[data-priority=""]{border-left:4px solid #9ca3af}
+
+  .card-head{display:flex;justify-content:space-between;align-items:start;gap:12px;margin-bottom:8px}
+  .card-title{font-size:18px;font-weight:700;color:#111827}
+  .card-sub{font-size:12px;color:#6b7280;margin-top:2px}
+  .prio-pill{font-size:11px;font-weight:700;padding:4px 10px;border-radius:6px;white-space:nowrap}
+  .prio-P1{background:#d1fae5;color:#065f46}
+  .prio-P2{background:#fef3c7;color:#92400e}
+  .prio-P3{background:#fee2e2;color:#991b1b}
+  .prio-{background:#f3f4f6;color:#6b7280}
+
+  .badges{display:flex;flex-wrap:wrap;gap:6px;margin:12px 0}
+  .badge{font-size:11px;padding:4px 10px;border-radius:12px;background:#eff6ff;color:#1e40af;font-weight:500}
+  .badge.green{background:#d1fae5;color:#065f46}
+  .badge.red{background:#fee2e2;color:#991b1b}
+  .badge.purple{background:#ede9fe;color:#5b21b6}
+  .badge.orange{background:#ffedd5;color:#9a3412}
+
+  .metrics{display:grid;grid-template-columns:repeat(4,1fr);gap:8px;margin:14px 0}
+  .metric{background:#f9fafb;padding:10px;border-radius:8px;text-align:center}
+  .metric-val{font-size:15px;font-weight:700;color:#111827}
+  .metric-val.up{color:#059669}
+  .metric-val.down{color:#dc2626}
+  .metric-lbl{font-size:10px;color:#6b7280;margin-top:2px;text-transform:uppercase;letter-spacing:.3px}
+
+  .subtabs{display:flex;gap:0;border-bottom:1px solid #e5e7eb;margin-top:14px}
+  .subtab{padding:8px 14px;cursor:pointer;font-size:12px;font-weight:500;color:#6b7280;
+          border-bottom:2px solid transparent;margin-bottom:-1px;transition:all .15s}
+  .subtab:hover{color:#374151}
+  .subtab.active{color:#111827;border-bottom-color:#111827}
+
+  .subtab-content{padding:14px 0 4px;display:none;font-size:13px}
+  .subtab-content.active{display:block}
+
+  .reason-block{padding:12px;border-radius:8px;margin-bottom:8px;font-size:13px;line-height:1.55}
+  .reason-block.good{background:#ecfdf5;border-left:3px solid #10b981;color:#065f46}
+  .reason-block.bad{background:#fef2f2;border-left:3px solid #ef4444;color:#991b1b}
+  .reason-block strong{display:block;margin-bottom:4px;font-weight:600}
+
+  .seasonality{padding:8px 0}
+  .seasonality canvas{max-height:180px}
+
+  .top-skus{display:grid;grid-template-columns:repeat(auto-fill,minmax(110px,1fr));gap:8px;padding:4px 0}
+  .sku{background:#fff;border:1px solid #e5e7eb;border-radius:8px;overflow:hidden;text-align:center;
+       transition:border-color .15s}
+  .sku:hover{border-color:#9ca3af}
+  .sku img{width:100%;height:120px;object-fit:cover;background:#f3f4f6}
+  .sku-info{padding:6px 6px 8px}
+  .sku-rev{font-size:11px;font-weight:700;color:#111827}
+  .sku-brand{font-size:10px;color:#6b7280;margin-top:2px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+  .sku a{text-decoration:none;color:inherit;display:block}
+
+  .empty{padding:40px;text-align:center;color:#9ca3af;font-size:14px}
+  @media (max-width:680px){
+    .grid{grid-template-columns:1fr}
+    .metrics{grid-template-columns:repeat(2,1fr)}
+  }
+</style>
+</head>
+<body>
+<header>
+  <div class="h-title">Анализ категории: Брюки женские</div>
+  <div class="h-sub">SS 23/24 → SS 24/25 · 14 ниш · Источник: MPStats + WB</div>
+  <nav class="tabs">
+    <div class="tab active" data-filter="all">Все ниши <span class="count">14</span></div>
+    <div class="tab" data-filter="P1">Приоритет 1 — Войти сейчас <span class="count">6</span></div>
+    <div class="tab" data-filter="P2">Приоритет 2 — Рассмотреть <span class="count">5</span></div>
+    <div class="tab" data-filter="P3">Приоритет 3 — Объём рынка <span class="count">2</span></div>
+  </nav>
+</header>
+
+<main>
+  <div class="grid" id="grid">
+  
+    <article class="card" data-priority="P1" data-niche="палаццо">
+      <div class="card-head">
+        <div>
+          <div class="card-title">палаццо</div>
+          <div class="card-sub">Повседневные · Войти сейчас</div>
+        </div>
+        <div class="prio-pill prio-P1">P1</div>
+      </div>
+
+      
+      <div class="badges">
+        <div class="badge green">Рост +228%</div><div class="badge purple">Высокий чек 1932₽</div><div class="badge green">Войти сейчас</div><div class="badge green">Лидер 4956.9млн</div>
+      </div>
+      
+
+      <div class="metrics">
+        <div class="metric">
+          <div class="metric-val up">+228%</div>
+          <div class="metric-lbl">Рост выручки</div>
+        </div>
+        <div class="metric">
+          <div class="metric-val">4 956 900 000 ₽</div>
+          <div class="metric-lbl">Выручка 24/25</div>
+        </div>
+        <div class="metric">
+          <div class="metric-val">1 932 ₽</div>
+          <div class="metric-lbl">Ср.чек</div>
+        </div>
+        <div class="metric">
+          <div class="metric-val">19 827 547 ₽</div>
+          <div class="metric-lbl">Выр/арт</div>
+        </div>
+        <div class="metric">
+          <div class="metric-val">250</div>
+          <div class="metric-lbl">Артикулов</div>
+        </div>
+        <div class="metric">
+          <div class="metric-val">52.8%</div>
+          <div class="metric-lbl">Доля катег.</div>
+        </div>
+        <div class="metric">
+          <div class="metric-val">—</div>
+          <div class="metric-lbl">Брендов</div>
+        </div>
+        <div class="metric">
+          <div class="metric-val" title="">—</div>
+          <div class="metric-lbl">Топ-3 доля</div>
+        </div>
+      </div>
+
+      <div class="subtabs">
+        <div class="subtab active" data-st="reason">Обоснование</div>
+        <div class="subtab" data-st="season">Сезонность</div>
+        <div class="subtab" data-st="skus">Топ артикулы</div>
+      </div>
+
+      <div class="subtab-content active" data-st="reason">
+        <div class="reason-block good"><strong>✓ Почему рекомендуем</strong>Нишу 'палаццо' характеризует взрывной рост выручки на 228%, высокий средний чек в 1932 ₽ и доминирующая доля в 52,78% категории. Выручка на артикул составляет почти 20 млн ₽, что говорит о высокой эффективности продуктов.</div>
+        <div class="reason-block bad"><strong>⚠ Риски</strong>Наблюдается сокращение количества артикулов с 261 до 250, что может сигнализировать о начинающейся турбулентности рынка. Отсутствие данных о брендах и лидерах требует дополнительного углубленного исследования перед входом.</div>
+      </div>
+
+      <div class="subtab-content" data-st="season">
+        <div class="seasonality"><canvas id="chart-палаццо" data-points='{"labels": ["фев", "мар", "апр", "май", "июн", "июл"], "values": [313384984.0, 797298737.0, 904959609.0, 1199311024.0, 968580109.0, 773352269.0]}'></canvas></div>
+      </div>
+
+      <div class="subtab-content" data-st="skus">
+        <div class="top-skus">
+        
+          <a class="sku" href="https://www.wildberries.ru/catalog/320735669/detail.aspx" target="_blank" rel="noopener">
+            <img src="https://basket-19.wbbasket.ru/vol3207/part320735/320735669/images/big/1.webp" alt="" loading="lazy" onerror="this.style.display='none'">
+            <div class="sku-info">
+              <div class="sku-rev">73.2 M ₽</div>
+              <div class="sku-brand">LADY GIRL</div>
+            </div>
+          </a>
+        
+          <a class="sku" href="https://www.wildberries.ru/catalog/328459887/detail.aspx" target="_blank" rel="noopener">
+            <img src="https://basket-20.wbbasket.ru/vol3284/part328459/328459887/images/big/1.webp" alt="" loading="lazy" onerror="this.style.display='none'">
+            <div class="sku-info">
+              <div class="sku-rev">64.0 M ₽</div>
+              <div class="sku-brand">Lertyi</div>
+            </div>
+          </a>
+        
+          <a class="sku" href="https://www.wildberries.ru/catalog/275421688/detail.aspx" target="_blank" rel="noopener">
+            <img src="https://basket-17.wbbasket.ru/vol2754/part275421/275421688/images/big/1.webp" alt="" loading="lazy" onerror="this.style.display='none'">
+            <div class="sku-info">
+              <div class="sku-rev">62.1 M ₽</div>
+              <div class="sku-brand">MOCCO</div>
+            </div>
+          </a>
+        
+          <a class="sku" href="https://www.wildberries.ru/catalog/347572169/detail.aspx" target="_blank" rel="noopener">
+            <img src="https://basket-20.wbbasket.ru/vol3475/part347572/347572169/images/big/1.webp" alt="" loading="lazy" onerror="this.style.display='none'">
+            <div class="sku-info">
+              <div class="sku-rev">57.1 M ₽</div>
+              <div class="sku-brand">Musha Cay</div>
+            </div>
+          </a>
+        
+          <a class="sku" href="https://www.wildberries.ru/catalog/248952159/detail.aspx" target="_blank" rel="noopener">
+            <img src="https://basket-16.wbbasket.ru/vol2489/part248952/248952159/images/big/1.webp" alt="" loading="lazy" onerror="this.style.display='none'">
+            <div class="sku-info">
+              <div class="sku-rev">49.2 M ₽</div>
+              <div class="sku-brand">LuboMilo</div>
+            </div>
+          </a>
+        
+        </div>
+      </div>
+    </article>
+  
+    <article class="card" data-priority="P1" data-niche="бананы">
+      <div class="card-head">
+        <div>
+          <div class="card-title">бананы</div>
+          <div class="card-sub">Повседневные · Войти сейчас</div>
+        </div>
+        <div class="prio-pill prio-P1">P1</div>
+      </div>
+
+      
+      <div class="badges">
+        <div class="badge green">Рост +194%</div><div class="badge purple">Высокий чек 1899₽</div><div class="badge green">Войти сейчас</div><div class="badge green">Лидер 1116.4млн</div>
+      </div>
+      
+
+      <div class="metrics">
+        <div class="metric">
+          <div class="metric-val up">+194%</div>
+          <div class="metric-lbl">Рост выручки</div>
+        </div>
+        <div class="metric">
+          <div class="metric-val">1 116 400 000 ₽</div>
+          <div class="metric-lbl">Выручка 24/25</div>
+        </div>
+        <div class="metric">
+          <div class="metric-val">1 899 ₽</div>
+          <div class="metric-lbl">Ср.чек</div>
+        </div>
+        <div class="metric">
+          <div class="metric-val">21 468 719 ₽</div>
+          <div class="metric-lbl">Выр/арт</div>
+        </div>
+        <div class="metric">
+          <div class="metric-val">52</div>
+          <div class="metric-lbl">Артикулов</div>
+        </div>
+        <div class="metric">
+          <div class="metric-val">11.9%</div>
+          <div class="metric-lbl">Доля катег.</div>
+        </div>
+        <div class="metric">
+          <div class="metric-val">—</div>
+          <div class="metric-lbl">Брендов</div>
+        </div>
+        <div class="metric">
+          <div class="metric-val" title="">—</div>
+          <div class="metric-lbl">Топ-3 доля</div>
+        </div>
+      </div>
+
+      <div class="subtabs">
+        <div class="subtab active" data-st="reason">Обоснование</div>
+        <div class="subtab" data-st="season">Сезонность</div>
+        <div class="subtab" data-st="skus">Топ артикулы</div>
+      </div>
+
+      <div class="subtab-content active" data-st="reason">
+        <div class="reason-block good"><strong>✓ Почему рекомендуем</strong>Нишу характеризует взрывной рост выручки на 194%, при этом количество артикулов сокращается, что говорит о высокой эффективности. Средний чек в 1899 ₽ и выручка на артикул в 21.4 млн ₽ демонстрируют высокую маржинальность и потенциал.</div>
+        <div class="reason-block bad"><strong>⚠ Риски</strong>Сокращение количества артикулов может указывать на сужение ассортимента и возможное обострение конкуренции. Отсутствие данных о брендах и лидерах рынка затрудняет полноценный стратегический анализ.</div>
+      </div>
+
+      <div class="subtab-content" data-st="season">
+        <div class="seasonality"><canvas id="chart-бананы" data-points='{"labels": ["фев", "мар", "апр", "май", "июн", "июл"], "values": [82958407.0, 216967738.0, 225895852.0, 231085361.0, 188735689.0, 170730317.0]}'></canvas></div>
+      </div>
+
+      <div class="subtab-content" data-st="skus">
+        <div class="top-skus">
+        
+          <a class="sku" href="https://www.wildberries.ru/catalog/252244244/detail.aspx" target="_blank" rel="noopener">
+            <img src="https://basket-16.wbbasket.ru/vol2522/part252244/252244244/images/big/1.webp" alt="" loading="lazy" onerror="this.style.display='none'">
+            <div class="sku-info">
+              <div class="sku-rev">100.2 M ₽</div>
+              <div class="sku-brand">Wild Rosebush</div>
+            </div>
+          </a>
+        
+          <a class="sku" href="https://www.wildberries.ru/catalog/326803986/detail.aspx" target="_blank" rel="noopener">
+            <img src="https://basket-19.wbbasket.ru/vol3268/part326803/326803986/images/big/1.webp" alt="" loading="lazy" onerror="this.style.display='none'">
+            <div class="sku-info">
+              <div class="sku-rev">47.9 M ₽</div>
+              <div class="sku-brand">Fashion Fit</div>
+            </div>
+          </a>
+        
+          <a class="sku" href="https://www.wildberries.ru/catalog/220204104/detail.aspx" target="_blank" rel="noopener">
+            <img src="https://basket-15.wbbasket.ru/vol2202/part220204/220204104/images/big/1.webp" alt="" loading="lazy" onerror="this.style.display='none'">
+            <div class="sku-info">
+              <div class="sku-rev">47.0 M ₽</div>
+              <div class="sku-brand">Elaria</div>
+            </div>
+          </a>
+        
+          <a class="sku" href="https://www.wildberries.ru/catalog/366410163/detail.aspx" target="_blank" rel="noopener">
+            <img src="https://basket-21.wbbasket.ru/vol3664/part366410/366410163/images/big/1.webp" alt="" loading="lazy" onerror="this.style.display='none'">
+            <div class="sku-info">
+              <div class="sku-rev">41.0 M ₽</div>
+              <div class="sku-brand">—</div>
+            </div>
+          </a>
+        
+          <a class="sku" href="https://www.wildberries.ru/catalog/24695841/detail.aspx" target="_blank" rel="noopener">
+            <img src="https://basket-02.wbbasket.ru/vol246/part24695/24695841/images/big/1.webp" alt="" loading="lazy" onerror="this.style.display='none'">
+            <div class="sku-info">
+              <div class="sku-rev">25.9 M ₽</div>
+              <div class="sku-brand">—</div>
+            </div>
+          </a>
+        
+        </div>
+      </div>
+    </article>
+  
+    <article class="card" data-priority="P1" data-niche="клеш">
+      <div class="card-head">
+        <div>
+          <div class="card-title">клеш</div>
+          <div class="card-sub">Повседневные · Войти сейчас</div>
+        </div>
+        <div class="prio-pill prio-P1">P1</div>
+      </div>
+
+      
+      <div class="badges">
+        <div class="badge green">Рост +369%</div><div class="badge purple">Высокий чек 2170₽</div><div class="badge green">Открытая ниша</div><div class="badge green">Войти сейчас</div>
+      </div>
+      
+
+      <div class="metrics">
+        <div class="metric">
+          <div class="metric-val up">+369%</div>
+          <div class="metric-lbl">Рост выручки</div>
+        </div>
+        <div class="metric">
+          <div class="metric-val">845 800 000 ₽</div>
+          <div class="metric-lbl">Выручка 24/25</div>
+        </div>
+        <div class="metric">
+          <div class="metric-val">2 170 ₽</div>
+          <div class="metric-lbl">Ср.чек</div>
+        </div>
+        <div class="metric">
+          <div class="metric-val">18 386 598 ₽</div>
+          <div class="metric-lbl">Выр/арт</div>
+        </div>
+        <div class="metric">
+          <div class="metric-val">46</div>
+          <div class="metric-lbl">Артикулов</div>
+        </div>
+        <div class="metric">
+          <div class="metric-val">9.0%</div>
+          <div class="metric-lbl">Доля катег.</div>
+        </div>
+        <div class="metric">
+          <div class="metric-val">—</div>
+          <div class="metric-lbl">Брендов</div>
+        </div>
+        <div class="metric">
+          <div class="metric-val" title="">—</div>
+          <div class="metric-lbl">Топ-3 доля</div>
+        </div>
+      </div>
+
+      <div class="subtabs">
+        <div class="subtab active" data-st="reason">Обоснование</div>
+        <div class="subtab" data-st="season">Сезонность</div>
+        <div class="subtab" data-st="skus">Топ артикулы</div>
+      </div>
+
+      <div class="subtab-content active" data-st="reason">
+        <div class="reason-block good"><strong>✓ Почему рекомендуем</strong>Нишу характеризует взрывной рост выручки на 369% при низкой конкуренции. Средний чек вырос на 34% и составляет 2170 ₽, что говорит о высоком потенциале маржинальности. Система присвоила максимальный приоритет входа с низкой конкуренцией.</div>
+        <div class="reason-block bad"><strong>⚠ Риски</strong>Отсутствие данных о брендах и лидерах рынка создает неопределенность стратегии. Несмотря на высокий рост, необходимо тщательно проанализировать потребительский спрос и провести глубокое маркетинговое исследование.</div>
+      </div>
+
+      <div class="subtab-content" data-st="season">
+        <div class="seasonality"><canvas id="chart-клеш" data-points='{"labels": ["фев", "мар", "апр", "май", "июн", "июл"], "values": [135236802.0, 202305103.0, 178884852.0, 132860373.0, 94844889.0, 101651511.0]}'></canvas></div>
+      </div>
+
+      <div class="subtab-content" data-st="skus">
+        <div class="top-skus">
+        
+          <a class="sku" href="https://www.wildberries.ru/catalog/171031458/detail.aspx" target="_blank" rel="noopener">
+            <img src="https://basket-12.wbbasket.ru/vol1710/part171031/171031458/images/big/1.webp" alt="" loading="lazy" onerror="this.style.display='none'">
+            <div class="sku-info">
+              <div class="sku-rev">40.0 M ₽</div>
+              <div class="sku-brand">GLY</div>
+            </div>
+          </a>
+        
+          <a class="sku" href="https://www.wildberries.ru/catalog/367515195/detail.aspx" target="_blank" rel="noopener">
+            <img src="https://basket-21.wbbasket.ru/vol3675/part367515/367515195/images/big/1.webp" alt="" loading="lazy" onerror="this.style.display='none'">
+            <div class="sku-info">
+              <div class="sku-rev">30.8 M ₽</div>
+              <div class="sku-brand">GLY</div>
+            </div>
+          </a>
+        
+          <a class="sku" href="https://www.wildberries.ru/catalog/255343032/detail.aspx" target="_blank" rel="noopener">
+            <img src="https://basket-16.wbbasket.ru/vol2553/part255343/255343032/images/big/1.webp" alt="" loading="lazy" onerror="this.style.display='none'">
+            <div class="sku-info">
+              <div class="sku-rev">27.3 M ₽</div>
+              <div class="sku-brand">BLACK BAGIRA</div>
+            </div>
+          </a>
+        
+          <a class="sku" href="https://www.wildberries.ru/catalog/19650770/detail.aspx" target="_blank" rel="noopener">
+            <img src="https://basket-02.wbbasket.ru/vol196/part19650/19650770/images/big/1.webp" alt="" loading="lazy" onerror="this.style.display='none'">
+            <div class="sku-info">
+              <div class="sku-rev">26.8 M ₽</div>
+              <div class="sku-brand">EUPHORIA</div>
+            </div>
+          </a>
+        
+          <a class="sku" href="https://www.wildberries.ru/catalog/248481989/detail.aspx" target="_blank" rel="noopener">
+            <img src="https://basket-16.wbbasket.ru/vol2484/part248481/248481989/images/big/1.webp" alt="" loading="lazy" onerror="this.style.display='none'">
+            <div class="sku-info">
+              <div class="sku-rev">26.8 M ₽</div>
+              <div class="sku-brand">—</div>
+            </div>
+          </a>
+        
+        </div>
+      </div>
+    </article>
+  
+    <article class="card" data-priority="P1" data-niche="прямые">
+      <div class="card-head">
+        <div>
+          <div class="card-title">прямые</div>
+          <div class="card-sub">Повседневные · Войти сейчас</div>
+        </div>
+        <div class="prio-pill prio-P1">P1</div>
+      </div>
+
+      
+      <div class="badges">
+        <div class="badge green">Рост +196%</div><div class="badge purple">Высокий чек 2427₽</div><div class="badge green">Войти сейчас</div><div class="badge green">Лидер 622.4млн</div>
+      </div>
+      
+
+      <div class="metrics">
+        <div class="metric">
+          <div class="metric-val up">+196%</div>
+          <div class="metric-lbl">Рост выручки</div>
+        </div>
+        <div class="metric">
+          <div class="metric-val">622 400 000 ₽</div>
+          <div class="metric-lbl">Выручка 24/25</div>
+        </div>
+        <div class="metric">
+          <div class="metric-val">2 427 ₽</div>
+          <div class="metric-lbl">Ср.чек</div>
+        </div>
+        <div class="metric">
+          <div class="metric-val">14 473 412 ₽</div>
+          <div class="metric-lbl">Выр/арт</div>
+        </div>
+        <div class="metric">
+          <div class="metric-val">43</div>
+          <div class="metric-lbl">Артикулов</div>
+        </div>
+        <div class="metric">
+          <div class="metric-val">6.6%</div>
+          <div class="metric-lbl">Доля катег.</div>
+        </div>
+        <div class="metric">
+          <div class="metric-val">—</div>
+          <div class="metric-lbl">Брендов</div>
+        </div>
+        <div class="metric">
+          <div class="metric-val" title="">—</div>
+          <div class="metric-lbl">Топ-3 доля</div>
+        </div>
+      </div>
+
+      <div class="subtabs">
+        <div class="subtab active" data-st="reason">Обоснование</div>
+        <div class="subtab" data-st="season">Сезонность</div>
+        <div class="subtab" data-st="skus">Топ артикулы</div>
+      </div>
+
+      <div class="subtab-content active" data-st="reason">
+        <div class="reason-block good"><strong>✓ Почему рекомендуем</strong>Нишу характеризует взрывной рост выручки почти в 3 раза (+196%), при этом количество артикулов сократилось. Высокий средний чек 2427₽ и выручка на артикул 14.4 млн ₽ указывают на премиальность и маржинальность сегмента.</div>
+        <div class="reason-block bad"><strong>⚠ Риски</strong>Сокращение количества артикулов может говорить о сжатии ниши или высоком пороге входа. Отсутствие данных о брендах и лидерах требует дополнительного исследования конкурентной среды.</div>
+      </div>
+
+      <div class="subtab-content" data-st="season">
+        <div class="seasonality"><canvas id="chart-прямые" data-points='{"labels": ["фев", "мар", "апр", "май", "июн", "июл"], "values": [93864840.0, 204841544.0, 107754952.0, 109166092.0, 83245539.0, 23483764.0]}'></canvas></div>
+      </div>
+
+      <div class="subtab-content" data-st="skus">
+        <div class="top-skus">
+        
+          <a class="sku" href="https://www.wildberries.ru/catalog/191568608/detail.aspx" target="_blank" rel="noopener">
+            <img src="https://basket-12.wbbasket.ru/vol1915/part191568/191568608/images/big/1.webp" alt="" loading="lazy" onerror="this.style.display='none'">
+            <div class="sku-info">
+              <div class="sku-rev">75.2 M ₽</div>
+              <div class="sku-brand">MONCLO</div>
+            </div>
+          </a>
+        
+          <a class="sku" href="https://www.wildberries.ru/catalog/84961896/detail.aspx" target="_blank" rel="noopener">
+            <img src="https://basket-05.wbbasket.ru/vol849/part84961/84961896/images/big/1.webp" alt="" loading="lazy" onerror="this.style.display='none'">
+            <div class="sku-info">
+              <div class="sku-rev">58.8 M ₽</div>
+              <div class="sku-brand">Пуховик Одеяло</div>
+            </div>
+          </a>
+        
+          <a class="sku" href="https://www.wildberries.ru/catalog/197501131/detail.aspx" target="_blank" rel="noopener">
+            <img src="https://basket-13.wbbasket.ru/vol1975/part197501/197501131/images/big/1.webp" alt="" loading="lazy" onerror="this.style.display='none'">
+            <div class="sku-info">
+              <div class="sku-rev">35.0 M ₽</div>
+              <div class="sku-brand">Que?</div>
+            </div>
+          </a>
+        
+          <a class="sku" href="https://www.wildberries.ru/catalog/152657003/detail.aspx" target="_blank" rel="noopener">
+            <img src="https://basket-10.wbbasket.ru/vol1526/part152657/152657003/images/big/1.webp" alt="" loading="lazy" onerror="this.style.display='none'">
+            <div class="sku-info">
+              <div class="sku-rev">24.4 M ₽</div>
+              <div class="sku-brand">—</div>
+            </div>
+          </a>
+        
+          <a class="sku" href="https://www.wildberries.ru/catalog/158929143/detail.aspx" target="_blank" rel="noopener">
+            <img src="https://basket-10.wbbasket.ru/vol1589/part158929/158929143/images/big/1.webp" alt="" loading="lazy" onerror="this.style.display='none'">
+            <div class="sku-info">
+              <div class="sku-rev">16.9 M ₽</div>
+              <div class="sku-brand">—</div>
+            </div>
+          </a>
+        
+        </div>
+      </div>
+    </article>
+  
+    <article class="card" data-priority="P1" data-niche="зауженные">
+      <div class="card-head">
+        <div>
+          <div class="card-title">зауженные</div>
+          <div class="card-sub">Повседневные · Войти сейчас</div>
+        </div>
+        <div class="prio-pill prio-P1">P1</div>
+      </div>
+
+      
+      <div class="badges">
+        <div class="badge green">Рост +210%</div><div class="badge purple">Высокий чек 2174₽</div><div class="badge green">Войти сейчас</div>
+      </div>
+      
+
+      <div class="metrics">
+        <div class="metric">
+          <div class="metric-val up">+210%</div>
+          <div class="metric-lbl">Рост выручки</div>
+        </div>
+        <div class="metric">
+          <div class="metric-val">428 900 000 ₽</div>
+          <div class="metric-lbl">Выручка 24/25</div>
+        </div>
+        <div class="metric">
+          <div class="metric-val">2 174 ₽</div>
+          <div class="metric-lbl">Ср.чек</div>
+        </div>
+        <div class="metric">
+          <div class="metric-val">26 809 032 ₽</div>
+          <div class="metric-lbl">Выр/арт</div>
+        </div>
+        <div class="metric">
+          <div class="metric-val">16</div>
+          <div class="metric-lbl">Артикулов</div>
+        </div>
+        <div class="metric">
+          <div class="metric-val">4.6%</div>
+          <div class="metric-lbl">Доля катег.</div>
+        </div>
+        <div class="metric">
+          <div class="metric-val">—</div>
+          <div class="metric-lbl">Брендов</div>
+        </div>
+        <div class="metric">
+          <div class="metric-val" title="">—</div>
+          <div class="metric-lbl">Топ-3 доля</div>
+        </div>
+      </div>
+
+      <div class="subtabs">
+        <div class="subtab active" data-st="reason">Обоснование</div>
+        <div class="subtab" data-st="season">Сезонность</div>
+        <div class="subtab" data-st="skus">Топ артикулы</div>
+      </div>
+
+      <div class="subtab-content active" data-st="reason">
+        <div class="reason-block good"><strong>✓ Почему рекомендуем</strong>Нишу характеризует взрывной рост выручки на 209,6%, при этом количество артикулов сократилось, что говорит о высокой эффективности. Средний чек вырос на 5% и составляет 2174 ₽, а выручка на артикул достигает внушительных 26,8 млн ₽. Система присвоила приоритет P1, что подтверждает потенциал ниши.</div>
+        <div class="reason-block bad"><strong>⚠ Риски</strong>Сокращение количества артикулов с 21 до 16 может указывать на сжатие ассортимента и возможные сложности входа. Отсутствие данных о брендах и лидерах затрудняет полноценную оценку конкурентной среды. Доля в категории пока невысока - 4,57%.</div>
+      </div>
+
+      <div class="subtab-content" data-st="season">
+        <div class="seasonality"><canvas id="chart-зауженные" data-points='{"labels": ["фев", "мар", "апр", "май", "июн", "июл"], "values": [54339706.0, 131663755.0, 108144172.0, 74990780.0, 26692097.0, 33113996.0]}'></canvas></div>
+      </div>
+
+      <div class="subtab-content" data-st="skus">
+        <div class="top-skus">
+        
+          <a class="sku" href="https://www.wildberries.ru/catalog/153785164/detail.aspx" target="_blank" rel="noopener">
+            <img src="https://basket-10.wbbasket.ru/vol1537/part153785/153785164/images/big/1.webp" alt="" loading="lazy" onerror="this.style.display='none'">
+            <div class="sku-info">
+              <div class="sku-rev">61.5 M ₽</div>
+              <div class="sku-brand">Fashion Fit</div>
+            </div>
+          </a>
+        
+          <a class="sku" href="https://www.wildberries.ru/catalog/173427724/detail.aspx" target="_blank" rel="noopener">
+            <img src="https://basket-12.wbbasket.ru/vol1734/part173427/173427724/images/big/1.webp" alt="" loading="lazy" onerror="this.style.display='none'">
+            <div class="sku-info">
+              <div class="sku-rev">9.2 M ₽</div>
+              <div class="sku-brand">—</div>
+            </div>
+          </a>
+        
+          <a class="sku" href="https://www.wildberries.ru/catalog/285041541/detail.aspx" target="_blank" rel="noopener">
+            <img src="https://basket-18.wbbasket.ru/vol2850/part285041/285041541/images/big/1.webp" alt="" loading="lazy" onerror="this.style.display='none'">
+            <div class="sku-info">
+              <div class="sku-rev">7.3 M ₽</div>
+              <div class="sku-brand">Miraway'</div>
+            </div>
+          </a>
+        
+          <a class="sku" href="https://www.wildberries.ru/catalog/305658919/detail.aspx" target="_blank" rel="noopener">
+            <img src="https://basket-19.wbbasket.ru/vol3056/part305658/305658919/images/big/1.webp" alt="" loading="lazy" onerror="this.style.display='none'">
+            <div class="sku-info">
+              <div class="sku-rev">7.3 M ₽</div>
+              <div class="sku-brand">—</div>
+            </div>
+          </a>
+        
+          <a class="sku" href="https://www.wildberries.ru/catalog/120075287/detail.aspx" target="_blank" rel="noopener">
+            <img src="https://basket-09.wbbasket.ru/vol1200/part120075/120075287/images/big/1.webp" alt="" loading="lazy" onerror="this.style.display='none'">
+            <div class="sku-info">
+              <div class="sku-rev">7.3 M ₽</div>
+              <div class="sku-brand">—</div>
+            </div>
+          </a>
+        
+        </div>
+      </div>
+    </article>
+  
+    <article class="card" data-priority="P1" data-niche="клеш-с-разрезами">
+      <div class="card-head">
+        <div>
+          <div class="card-title">клеш с разрезами</div>
+          <div class="card-sub">Повседневные · Войти сейчас</div>
+        </div>
+        <div class="prio-pill prio-P1">P1</div>
+      </div>
+
+      
+      <div class="badges">
+        <div class="badge green">Рост +299%</div><div class="badge green">Войти сейчас</div><div class="badge green">Открытая ниша</div><div class="badge purple">Высокий чек 2563₽</div>
+      </div>
+      
+
+      <div class="metrics">
+        <div class="metric">
+          <div class="metric-val up">+299%</div>
+          <div class="metric-lbl">Рост выручки</div>
+        </div>
+        <div class="metric">
+          <div class="metric-val">73 600 000 ₽</div>
+          <div class="metric-lbl">Выручка 24/25</div>
+        </div>
+        <div class="metric">
+          <div class="metric-val">2 563 ₽</div>
+          <div class="metric-lbl">Ср.чек</div>
+        </div>
+        <div class="metric">
+          <div class="metric-val">18 390 719 ₽</div>
+          <div class="metric-lbl">Выр/арт</div>
+        </div>
+        <div class="metric">
+          <div class="metric-val">4</div>
+          <div class="metric-lbl">Артикулов</div>
+        </div>
+        <div class="metric">
+          <div class="metric-val">0.8%</div>
+          <div class="metric-lbl">Доля катег.</div>
+        </div>
+        <div class="metric">
+          <div class="metric-val">—</div>
+          <div class="metric-lbl">Брендов</div>
+        </div>
+        <div class="metric">
+          <div class="metric-val" title="">—</div>
+          <div class="metric-lbl">Топ-3 доля</div>
+        </div>
+      </div>
+
+      <div class="subtabs">
+        <div class="subtab active" data-st="reason">Обоснование</div>
+        <div class="subtab" data-st="season">Сезонность</div>
+        <div class="subtab" data-st="skus">Топ артикулы</div>
+      </div>
+
+      <div class="subtab-content active" data-st="reason">
+        <div class="reason-block good"><strong>✓ Почему рекомендуем</strong>Колоссальный рост выручки на 299% демонстрирует взрывной потенциал ниши. Средний чек в 2563 ₽ позволяет рассчитывать на хорошую маржинальность, а низкая конкуренция открывает широкие возможности для входа.</div>
+        <div class="reason-block bad"><strong>⚠ Риски</strong>Крайне низкая диверсификация — всего 4 артикула может означать высокую зависимость от единичных позиций. Незначительная доля в категории 0.78% требует осторожного масштабирования и тщательного анализа потребительского спроса.</div>
+      </div>
+
+      <div class="subtab-content" data-st="season">
+        <div class="seasonality"><canvas id="chart-клеш-с-разрезами" data-points='{"labels": ["фев", "мар", "апр", "май", "июн", "июл"], "values": [6999843.0, 20258711.0, 16756432.0, 18571423.0, 10976468.0, 0.0]}'></canvas></div>
+      </div>
+
+      <div class="subtab-content" data-st="skus">
+        <div class="top-skus">
+        
+          <a class="sku" href="https://www.wildberries.ru/catalog/311161413/detail.aspx" target="_blank" rel="noopener">
+            <img src="https://basket-19.wbbasket.ru/vol3111/part311161/311161413/images/big/1.webp" alt="" loading="lazy" onerror="this.style.display='none'">
+            <div class="sku-info">
+              <div class="sku-rev">34.7 M ₽</div>
+              <div class="sku-brand">STILGA</div>
+            </div>
+          </a>
+        
+          <a class="sku" href="https://www.wildberries.ru/catalog/219604713/detail.aspx" target="_blank" rel="noopener">
+            <img src="https://basket-15.wbbasket.ru/vol2196/part219604/219604713/images/big/1.webp" alt="" loading="lazy" onerror="this.style.display='none'">
+            <div class="sku-info">
+              <div class="sku-rev">6.7 M ₽</div>
+              <div class="sku-brand">—</div>
+            </div>
+          </a>
+        
+          <a class="sku" href="https://www.wildberries.ru/catalog/254266645/detail.aspx" target="_blank" rel="noopener">
+            <img src="https://basket-16.wbbasket.ru/vol2542/part254266/254266645/images/big/1.webp" alt="" loading="lazy" onerror="this.style.display='none'">
+            <div class="sku-info">
+              <div class="sku-rev">3.3 M ₽</div>
+              <div class="sku-brand">—</div>
+            </div>
+          </a>
+        
+        </div>
+      </div>
+    </article>
+  
+    <article class="card" data-priority="P2" data-niche="джоггеры">
+      <div class="card-head">
+        <div>
+          <div class="card-title">джоггеры</div>
+          <div class="card-sub">Спортивные · Рассмотреть</div>
+        </div>
+        <div class="prio-pill prio-P2">P2</div>
+      </div>
+
+      
+      <div class="badges">
+        <div class="badge green">Рост +256%</div><div class="badge purple">Высокий чек 1545₽</div><div class="badge green">Открытая ниша</div><div class="badge ">Рассмотреть</div>
+      </div>
+      
+
+      <div class="metrics">
+        <div class="metric">
+          <div class="metric-val up">+256%</div>
+          <div class="metric-lbl">Рост выручки</div>
+        </div>
+        <div class="metric">
+          <div class="metric-val">617 100 000 ₽</div>
+          <div class="metric-lbl">Выручка 24/25</div>
+        </div>
+        <div class="metric">
+          <div class="metric-val">1 545 ₽</div>
+          <div class="metric-lbl">Ср.чек</div>
+        </div>
+        <div class="metric">
+          <div class="metric-val">26 828 831 ₽</div>
+          <div class="metric-lbl">Выр/арт</div>
+        </div>
+        <div class="metric">
+          <div class="metric-val">23</div>
+          <div class="metric-lbl">Артикулов</div>
+        </div>
+        <div class="metric">
+          <div class="metric-val">6.6%</div>
+          <div class="metric-lbl">Доля катег.</div>
+        </div>
+        <div class="metric">
+          <div class="metric-val">—</div>
+          <div class="metric-lbl">Брендов</div>
+        </div>
+        <div class="metric">
+          <div class="metric-val" title="">—</div>
+          <div class="metric-lbl">Топ-3 доля</div>
+        </div>
+      </div>
+
+      <div class="subtabs">
+        <div class="subtab active" data-st="reason">Обоснование</div>
+        <div class="subtab" data-st="season">Сезонность</div>
+        <div class="subtab" data-st="skus">Топ артикулы</div>
+      </div>
+
+      <div class="subtab-content active" data-st="reason">
+        <div class="reason-block good"><strong>✓ Почему рекомендуем</strong>Джоггеры демонстрируют взрывной рост выручки +255,7%, что говорит о высоком потребительском спросе. Средний чек 1545₽ показывает маржинальность ниши, а выручка на артикул в 26,8 млн ₽ свидетельствует о высокой эффективности продуктов.</div>
+        <div class="reason-block bad"><strong>⚠ Риски</strong>Сокращение количества артикулов с 25 до 23 может указывать на начинающееся насыщение ниши. Приоритет P2 означает умеренный интерес системы, что требует тщательного анализа конкурентов и потенциала развития.</div>
+      </div>
+
+      <div class="subtab-content" data-st="season">
+        <div class="seasonality"><canvas id="chart-джоггеры" data-points='{"labels": ["фев", "мар", "апр", "май", "июн", "июл"], "values": [17360607.0, 77416509.0, 156498888.0, 131113631.0, 122008646.0, 112664830.0]}'></canvas></div>
+      </div>
+
+      <div class="subtab-content" data-st="skus">
+        <div class="top-skus">
+        
+          <a class="sku" href="https://www.wildberries.ru/catalog/330875855/detail.aspx" target="_blank" rel="noopener">
+            <img src="https://basket-20.wbbasket.ru/vol3308/part330875/330875855/images/big/1.webp" alt="" loading="lazy" onerror="this.style.display='none'">
+            <div class="sku-info">
+              <div class="sku-rev">75.7 M ₽</div>
+              <div class="sku-brand">Ticle</div>
+            </div>
+          </a>
+        
+          <a class="sku" href="https://www.wildberries.ru/catalog/307569743/detail.aspx" target="_blank" rel="noopener">
+            <img src="https://basket-19.wbbasket.ru/vol3075/part307569/307569743/images/big/1.webp" alt="" loading="lazy" onerror="this.style.display='none'">
+            <div class="sku-info">
+              <div class="sku-rev">35.4 M ₽</div>
+              <div class="sku-brand">Ticle</div>
+            </div>
+          </a>
+        
+          <a class="sku" href="https://www.wildberries.ru/catalog/306428424/detail.aspx" target="_blank" rel="noopener">
+            <img src="https://basket-19.wbbasket.ru/vol3064/part306428/306428424/images/big/1.webp" alt="" loading="lazy" onerror="this.style.display='none'">
+            <div class="sku-info">
+              <div class="sku-rev">30.9 M ₽</div>
+              <div class="sku-brand">—</div>
+            </div>
+          </a>
+        
+          <a class="sku" href="https://www.wildberries.ru/catalog/296022527/detail.aspx" target="_blank" rel="noopener">
+            <img src="https://basket-18.wbbasket.ru/vol2960/part296022/296022527/images/big/1.webp" alt="" loading="lazy" onerror="this.style.display='none'">
+            <div class="sku-info">
+              <div class="sku-rev">29.9 M ₽</div>
+              <div class="sku-brand">—</div>
+            </div>
+          </a>
+        
+          <a class="sku" href="https://www.wildberries.ru/catalog/307566250/detail.aspx" target="_blank" rel="noopener">
+            <img src="https://basket-19.wbbasket.ru/vol3075/part307566/307566250/images/big/1.webp" alt="" loading="lazy" onerror="this.style.display='none'">
+            <div class="sku-info">
+              <div class="sku-rev">25.3 M ₽</div>
+              <div class="sku-brand">—</div>
+            </div>
+          </a>
+        
+        </div>
+      </div>
+    </article>
+  
+    <article class="card" data-priority="P2" data-niche="парашюты">
+      <div class="card-head">
+        <div>
+          <div class="card-title">парашюты</div>
+          <div class="card-sub">Спортивные · Рассмотреть</div>
+        </div>
+        <div class="prio-pill prio-P2">P2</div>
+      </div>
+
+      
+      <div class="badges">
+        <div class="badge green">Рост +226%</div><div class="badge ">Рассмотреть</div><div class="badge green">Открытая ниша</div><div class="badge green">Лидер 316.5млн</div>
+      </div>
+      
+
+      <div class="metrics">
+        <div class="metric">
+          <div class="metric-val up">+226%</div>
+          <div class="metric-lbl">Рост выручки</div>
+        </div>
+        <div class="metric">
+          <div class="metric-val">316 500 000 ₽</div>
+          <div class="metric-lbl">Выручка 24/25</div>
+        </div>
+        <div class="metric">
+          <div class="metric-val">1 652 ₽</div>
+          <div class="metric-lbl">Ср.чек</div>
+        </div>
+        <div class="metric">
+          <div class="metric-val">18 619 298 ₽</div>
+          <div class="metric-lbl">Выр/арт</div>
+        </div>
+        <div class="metric">
+          <div class="metric-val">17</div>
+          <div class="metric-lbl">Артикулов</div>
+        </div>
+        <div class="metric">
+          <div class="metric-val">3.4%</div>
+          <div class="metric-lbl">Доля катег.</div>
+        </div>
+        <div class="metric">
+          <div class="metric-val">—</div>
+          <div class="metric-lbl">Брендов</div>
+        </div>
+        <div class="metric">
+          <div class="metric-val" title="">—</div>
+          <div class="metric-lbl">Топ-3 доля</div>
+        </div>
+      </div>
+
+      <div class="subtabs">
+        <div class="subtab active" data-st="reason">Обоснование</div>
+        <div class="subtab" data-st="season">Сезонность</div>
+        <div class="subtab" data-st="skus">Топ артикулы</div>
+      </div>
+
+      <div class="subtab-content active" data-st="reason">
+        <div class="reason-block good"><strong>✓ Почему рекомендуем</strong>Ниша демонстрирует взрывной рост выручки на 226%, сохраняя стабильное количество артикулов. Высокая выручка на один артикул (18.6 млн ₽) и значительный объём рынка (316.5 млн ₽) делают нишу привлекательной для входа.</div>
+        <div class="reason-block bad"><strong>⚠ Риски</strong>Отрицательная динамика среднего чека (-10%) может указывать на снижение маржинальности. Отсутствие данных о брендах и лидерах рынка затрудняет полноценный анализ конкурентной среды.</div>
+      </div>
+
+      <div class="subtab-content" data-st="season">
+        <div class="seasonality"><canvas id="chart-парашюты" data-points='{"labels": ["фев", "мар", "апр", "май", "июн", "июл"], "values": [50593145.0, 90479951.0, 46717781.0, 56600847.0, 36840271.0, 35296069.0]}'></canvas></div>
+      </div>
+
+      <div class="subtab-content" data-st="skus">
+        <div class="top-skus">
+        
+          <a class="sku" href="https://www.wildberries.ru/catalog/281652270/detail.aspx" target="_blank" rel="noopener">
+            <img src="https://basket-17.wbbasket.ru/vol2816/part281652/281652270/images/big/1.webp" alt="" loading="lazy" onerror="this.style.display='none'">
+            <div class="sku-info">
+              <div class="sku-rev">30.8 M ₽</div>
+              <div class="sku-brand">—</div>
+            </div>
+          </a>
+        
+          <a class="sku" href="https://www.wildberries.ru/catalog/223237988/detail.aspx" target="_blank" rel="noopener">
+            <img src="https://basket-15.wbbasket.ru/vol2232/part223237/223237988/images/big/1.webp" alt="" loading="lazy" onerror="this.style.display='none'">
+            <div class="sku-info">
+              <div class="sku-rev">29.6 M ₽</div>
+              <div class="sku-brand">Y2KSpark</div>
+            </div>
+          </a>
+        
+          <a class="sku" href="https://www.wildberries.ru/catalog/197292687/detail.aspx" target="_blank" rel="noopener">
+            <img src="https://basket-13.wbbasket.ru/vol1972/part197292/197292687/images/big/1.webp" alt="" loading="lazy" onerror="this.style.display='none'">
+            <div class="sku-info">
+              <div class="sku-rev">24.2 M ₽</div>
+              <div class="sku-brand">Yova Brand</div>
+            </div>
+          </a>
+        
+          <a class="sku" href="https://www.wildberries.ru/catalog/242777103/detail.aspx" target="_blank" rel="noopener">
+            <img src="https://basket-16.wbbasket.ru/vol2427/part242777/242777103/images/big/1.webp" alt="" loading="lazy" onerror="this.style.display='none'">
+            <div class="sku-info">
+              <div class="sku-rev">22.6 M ₽</div>
+              <div class="sku-brand">y2k vibes</div>
+            </div>
+          </a>
+        
+          <a class="sku" href="https://www.wildberries.ru/catalog/253434648/detail.aspx" target="_blank" rel="noopener">
+            <img src="https://basket-16.wbbasket.ru/vol2534/part253434/253434648/images/big/1.webp" alt="" loading="lazy" onerror="this.style.display='none'">
+            <div class="sku-info">
+              <div class="sku-rev">13.4 M ₽</div>
+              <div class="sku-brand">—</div>
+            </div>
+          </a>
+        
+        </div>
+      </div>
+    </article>
+  
+    <article class="card" data-priority="P2" data-niche="спортивные-трубы">
+      <div class="card-head">
+        <div>
+          <div class="card-title">спортивные трубы</div>
+          <div class="card-sub">Спортивные · Рассмотреть</div>
+        </div>
+        <div class="prio-pill prio-P2">P2</div>
+      </div>
+
+      
+      <div class="badges">
+        <div class="badge green">Рост +54%</div><div class="badge purple">Высокий чек 1832₽</div><div class="badge green">Открытая ниша</div><div class="badge ">Рассмотреть</div>
+      </div>
+      
+
+      <div class="metrics">
+        <div class="metric">
+          <div class="metric-val up">+54%</div>
+          <div class="metric-lbl">Рост выручки</div>
+        </div>
+        <div class="metric">
+          <div class="metric-val">84 700 000 ₽</div>
+          <div class="metric-lbl">Выручка 24/25</div>
+        </div>
+        <div class="metric">
+          <div class="metric-val">1 832 ₽</div>
+          <div class="metric-lbl">Ср.чек</div>
+        </div>
+        <div class="metric">
+          <div class="metric-val">16 936 916 ₽</div>
+          <div class="metric-lbl">Выр/арт</div>
+        </div>
+        <div class="metric">
+          <div class="metric-val">5</div>
+          <div class="metric-lbl">Артикулов</div>
+        </div>
+        <div class="metric">
+          <div class="metric-val">0.9%</div>
+          <div class="metric-lbl">Доля катег.</div>
+        </div>
+        <div class="metric">
+          <div class="metric-val">—</div>
+          <div class="metric-lbl">Брендов</div>
+        </div>
+        <div class="metric">
+          <div class="metric-val" title="">—</div>
+          <div class="metric-lbl">Топ-3 доля</div>
+        </div>
+      </div>
+
+      <div class="subtabs">
+        <div class="subtab active" data-st="reason">Обоснование</div>
+        <div class="subtab" data-st="season">Сезонность</div>
+        <div class="subtab" data-st="skus">Топ артикулы</div>
+      </div>
+
+      <div class="subtab-content active" data-st="reason">
+        <div class="reason-block good"><strong>✓ Почему рекомендуем</strong>Ниша демонстрирует взрывной рост выручки на 54.29%, что говорит о высоком потенциале развития. Средний чек в 1832 ₽ позволяет рассчитывать на маржинальность, а выручка на артикул в 16.9 млн ₽ подтверждает эффективность продуктовой линейки.</div>
+        <div class="reason-block bad"><strong>⚠ Риски</strong>Сокращение количества артикулов с 6 до 5 может указывать на сжатие ассортимента и потенциальные проблемы с диверсификацией. Низкая доля в категории (0.9%) и статус P2 сигнализируют о необходимости тщательной проработки стратегии входа.</div>
+      </div>
+
+      <div class="subtab-content" data-st="season">
+        <div class="seasonality"><canvas id="chart-спортивные-трубы" data-points='{"labels": ["фев", "мар", "апр", "май", "июн", "июл"], "values": [9557721.0, 27573124.0, 8584534.0, 15518879.0, 12398984.0, 11051339.0]}'></canvas></div>
+      </div>
+
+      <div class="subtab-content" data-st="skus">
+        <div class="top-skus">
+        
+          <a class="sku" href="https://www.wildberries.ru/catalog/144765923/detail.aspx" target="_blank" rel="noopener">
+            <img src="https://basket-10.wbbasket.ru/vol1447/part144765/144765923/images/big/1.webp" alt="" loading="lazy" onerror="this.style.display='none'">
+            <div class="sku-info">
+              <div class="sku-rev">20.6 M ₽</div>
+              <div class="sku-brand">FreeSelf</div>
+            </div>
+          </a>
+        
+        </div>
+      </div>
+    </article>
+  
+    <article class="card" data-priority="P2" data-niche="скинни">
+      <div class="card-head">
+        <div>
+          <div class="card-title">скинни</div>
+          <div class="card-sub">Повседневные · Рассмотреть</div>
+        </div>
+        <div class="prio-pill prio-P2">P2</div>
+      </div>
+
+      
+      <div class="badges">
+        <div class="badge green">Рост +120%</div><div class="badge purple">Высокий чек 1383₽</div><div class="badge ">Рассмотреть</div>
+      </div>
+      
+
+      <div class="metrics">
+        <div class="metric">
+          <div class="metric-val up">+120%</div>
+          <div class="metric-lbl">Рост выручки</div>
+        </div>
+        <div class="metric">
+          <div class="metric-val">42 200 000 ₽</div>
+          <div class="metric-lbl">Выручка 24/25</div>
+        </div>
+        <div class="metric">
+          <div class="metric-val">1 383 ₽</div>
+          <div class="metric-lbl">Ср.чек</div>
+        </div>
+        <div class="metric">
+          <div class="metric-val">10 551 410 ₽</div>
+          <div class="metric-lbl">Выр/арт</div>
+        </div>
+        <div class="metric">
+          <div class="metric-val">4</div>
+          <div class="metric-lbl">Артикулов</div>
+        </div>
+        <div class="metric">
+          <div class="metric-val">0.5%</div>
+          <div class="metric-lbl">Доля катег.</div>
+        </div>
+        <div class="metric">
+          <div class="metric-val">—</div>
+          <div class="metric-lbl">Брендов</div>
+        </div>
+        <div class="metric">
+          <div class="metric-val" title="">—</div>
+          <div class="metric-lbl">Топ-3 доля</div>
+        </div>
+      </div>
+
+      <div class="subtabs">
+        <div class="subtab active" data-st="reason">Обоснование</div>
+        <div class="subtab" data-st="season">Сезонность</div>
+        <div class="subtab" data-st="skus">Топ артикулы</div>
+      </div>
+
+      <div class="subtab-content active" data-st="reason">
+        <div class="reason-block good"><strong>✓ Почему рекомендуем</strong>Ниша скинни-брюк демонстрирует взрывной рост выручки на 119.6%, что говорит о высоком потенциале. Средний чек в 1383 ₽ показывает маржинальность сегмента, а увеличение количества артикулов до 4 подтверждает интерес производителей.</div>
+        <div class="reason-block bad"><strong>⚠ Риски</strong>Низкая доля в категории (0.45%) и отсутствие информации о брендах указывает на высокую неопределенность рынка. Система присвоила приоритет P2, что сигнализирует о необходимости осторожного входа и детального анализа конкурентов.</div>
+      </div>
+
+      <div class="subtab-content" data-st="season">
+        <div class="seasonality"><canvas id="chart-скинни" data-points='{"labels": ["фев", "мар", "апр", "май", "июн", "июл"], "values": [11937044.0, 30268597.0, 0.0, 0.0, 0.0, 0.0]}'></canvas></div>
+      </div>
+
+      <div class="subtab-content" data-st="skus">
+        <div class="top-skus">
+        
+          <a class="sku" href="https://www.wildberries.ru/catalog/199293657/detail.aspx" target="_blank" rel="noopener">
+            <img src="https://basket-13.wbbasket.ru/vol1992/part199293/199293657/images/big/1.webp" alt="" loading="lazy" onerror="this.style.display='none'">
+            <div class="sku-info">
+              <div class="sku-rev">9.1 M ₽</div>
+              <div class="sku-brand">—</div>
+            </div>
+          </a>
+        
+          <a class="sku" href="https://www.wildberries.ru/catalog/256597688/detail.aspx" target="_blank" rel="noopener">
+            <img src="https://basket-16.wbbasket.ru/vol2565/part256597/256597688/images/big/1.webp" alt="" loading="lazy" onerror="this.style.display='none'">
+            <div class="sku-info">
+              <div class="sku-rev">7.6 M ₽</div>
+              <div class="sku-brand">—</div>
+            </div>
+          </a>
+        
+        </div>
+      </div>
+    </article>
+  
+    <article class="card" data-priority="P2" data-niche="шаровары">
+      <div class="card-head">
+        <div>
+          <div class="card-title">шаровары</div>
+          <div class="card-sub">Повседневные · Рассмотреть</div>
+        </div>
+        <div class="prio-pill prio-P2">P2</div>
+      </div>
+
+      
+      <div class="badges">
+        <div class="badge green">Рост +100%</div><div class="badge purple">Высокий чек 3552₽</div><div class="badge ">Рассмотреть</div>
+      </div>
+      
+
+      <div class="metrics">
+        <div class="metric">
+          <div class="metric-val up">+100%</div>
+          <div class="metric-lbl">Рост выручки</div>
+        </div>
+        <div class="metric">
+          <div class="metric-val">4 600 000 ₽</div>
+          <div class="metric-lbl">Выручка 24/25</div>
+        </div>
+        <div class="metric">
+          <div class="metric-val">3 552 ₽</div>
+          <div class="metric-lbl">Ср.чек</div>
+        </div>
+        <div class="metric">
+          <div class="metric-val">4 561 384 ₽</div>
+          <div class="metric-lbl">Выр/арт</div>
+        </div>
+        <div class="metric">
+          <div class="metric-val">1</div>
+          <div class="metric-lbl">Артикулов</div>
+        </div>
+        <div class="metric">
+          <div class="metric-val">0.1%</div>
+          <div class="metric-lbl">Доля катег.</div>
+        </div>
+        <div class="metric">
+          <div class="metric-val">—</div>
+          <div class="metric-lbl">Брендов</div>
+        </div>
+        <div class="metric">
+          <div class="metric-val" title="">—</div>
+          <div class="metric-lbl">Топ-3 доля</div>
+        </div>
+      </div>
+
+      <div class="subtabs">
+        <div class="subtab active" data-st="reason">Обоснование</div>
+        <div class="subtab" data-st="season">Сезонность</div>
+        <div class="subtab" data-st="skus">Топ артикулы</div>
+      </div>
+
+      <div class="subtab-content active" data-st="reason">
+        <div class="reason-block good"><strong>✓ Почему рекомендуем</strong>Ниша демонстрирует взрывной рост почти 100%, что говорит о высоком потенциале. Средний чек в 3552 ₽ позволяет рассчитывать на маржинальность, а выручка 4.6 млн ₽ подтверждает интерес покупателей.</div>
+        <div class="reason-block bad"><strong>⚠ Риски</strong>Крайне низкая доля в категории 0.05% и всего один артикул сигнализируют о высокой неопределенности ниши. Система присвоила приоритет P2, что указывает на необходимость осторожного входа.</div>
+      </div>
+
+      <div class="subtab-content" data-st="season">
+        <div class="seasonality"><canvas id="chart-шаровары" data-points='{"labels": ["фев", "мар", "апр", "май", "июн", "июл"], "values": [0.0, 0.0, 0.0, 0.0, 0.0, 4561384.0]}'></canvas></div>
+      </div>
+
+      <div class="subtab-content" data-st="skus">
+        <div class="top-skus">
+        
+          <a class="sku" href="https://www.wildberries.ru/catalog/428961239/detail.aspx" target="_blank" rel="noopener">
+            <img src="https://basket-24.wbbasket.ru/vol4289/part428961/428961239/images/big/1.webp" alt="" loading="lazy" onerror="this.style.display='none'">
+            <div class="sku-info">
+              <div class="sku-rev">4.6 M ₽</div>
+              <div class="sku-brand">—</div>
+            </div>
+          </a>
+        
+        </div>
+      </div>
+    </article>
+  
+    <article class="card" data-priority="P3" data-niche="карго">
+      <div class="card-head">
+        <div>
+          <div class="card-title">карго</div>
+          <div class="card-sub">Спортивные · Объём рынка</div>
+        </div>
+        <div class="prio-pill prio-P3">P3</div>
+      </div>
+
+      
+      <div class="badges">
+        <div class="badge red">Падение -64%</div><div class="badge purple">Высокий чек 1986₽</div><div class="badge green">Открытая ниша</div><div class="badge ">Объём рынка</div>
+      </div>
+      
+
+      <div class="metrics">
+        <div class="metric">
+          <div class="metric-val down">-64%</div>
+          <div class="metric-lbl">Рост выручки</div>
+        </div>
+        <div class="metric">
+          <div class="metric-val">30 000 000 ₽</div>
+          <div class="metric-lbl">Выручка 24/25</div>
+        </div>
+        <div class="metric">
+          <div class="metric-val">1 986 ₽</div>
+          <div class="metric-lbl">Ср.чек</div>
+        </div>
+        <div class="metric">
+          <div class="metric-val">7 496 484 ₽</div>
+          <div class="metric-lbl">Выр/арт</div>
+        </div>
+        <div class="metric">
+          <div class="metric-val">4</div>
+          <div class="metric-lbl">Артикулов</div>
+        </div>
+        <div class="metric">
+          <div class="metric-val">0.3%</div>
+          <div class="metric-lbl">Доля катег.</div>
+        </div>
+        <div class="metric">
+          <div class="metric-val">—</div>
+          <div class="metric-lbl">Брендов</div>
+        </div>
+        <div class="metric">
+          <div class="metric-val" title="">—</div>
+          <div class="metric-lbl">Топ-3 доля</div>
+        </div>
+      </div>
+
+      <div class="subtabs">
+        <div class="subtab active" data-st="reason">Обоснование</div>
+        <div class="subtab" data-st="season">Сезонность</div>
+        <div class="subtab" data-st="skus">Топ артикулы</div>
+      </div>
+
+      <div class="subtab-content active" data-st="reason">
+        <div class="reason-block good"><strong>✓ Почему рекомендуем</strong>Высокая выручка на артикул в 7,5 млн ₽ демонстрирует потенциал ниши. Средний чек вырос на 25% до 1986 ₽, что указывает на готовность покупателей платить за качественный продукт. Несмотря на сокращение количества артикулов, ниша сохраняет инвестиционную привлекательность.</div>
+        <div class="reason-block bad"><strong>⚠ Риски</strong>Существенное падение выручки на 64% сигнализирует о серьезной турбулентности сегмента. Крайне низкая доля в категории (0.32%) и минимальное количество артикулов (4) говорят о высоких барьерах входа и потенциальных сложностях масштабирования.</div>
+      </div>
+
+      <div class="subtab-content" data-st="season">
+        <div class="seasonality"><canvas id="chart-карго" data-points='{"labels": ["фев", "мар", "апр", "май", "июн", "июл"], "values": [9663807.0, 7050900.0, 13271228.0, 0.0, 0.0, 0.0]}'></canvas></div>
+      </div>
+
+      <div class="subtab-content" data-st="skus">
+        <div class="top-skus">
+        
+          <a class="sku" href="https://www.wildberries.ru/catalog/188394680/detail.aspx" target="_blank" rel="noopener">
+            <img src="https://basket-12.wbbasket.ru/vol1883/part188394/188394680/images/big/1.webp" alt="" loading="lazy" onerror="this.style.display='none'">
+            <div class="sku-info">
+              <div class="sku-rev">6.9 M ₽</div>
+              <div class="sku-brand">—</div>
+            </div>
+          </a>
+        
+          <a class="sku" href="https://www.wildberries.ru/catalog/183571495/detail.aspx" target="_blank" rel="noopener">
+            <img src="https://basket-12.wbbasket.ru/vol1835/part183571/183571495/images/big/1.webp" alt="" loading="lazy" onerror="this.style.display='none'">
+            <div class="sku-info">
+              <div class="sku-rev">6.7 M ₽</div>
+              <div class="sku-brand">—</div>
+            </div>
+          </a>
+        
+        </div>
+      </div>
+    </article>
+  
+    <article class="card" data-priority="P3" data-niche="трубы">
+      <div class="card-head">
+        <div>
+          <div class="card-title">трубы</div>
+          <div class="card-sub">Повседневные · Объём рынка</div>
+        </div>
+        <div class="prio-pill prio-P3">P3</div>
+      </div>
+
+      
+      <div class="badges">
+        <div class="badge purple">Высокий чек 2276₽</div><div class="badge ">Объём рынка</div>
+      </div>
+      
+
+      <div class="metrics">
+        <div class="metric">
+          <div class="metric-val down">-35%</div>
+          <div class="metric-lbl">Рост выручки</div>
+        </div>
+        <div class="metric">
+          <div class="metric-val">24 400 000 ₽</div>
+          <div class="metric-lbl">Выручка 24/25</div>
+        </div>
+        <div class="metric">
+          <div class="metric-val">2 276 ₽</div>
+          <div class="metric-lbl">Ср.чек</div>
+        </div>
+        <div class="metric">
+          <div class="metric-val">8 145 436 ₽</div>
+          <div class="metric-lbl">Выр/арт</div>
+        </div>
+        <div class="metric">
+          <div class="metric-val">3</div>
+          <div class="metric-lbl">Артикулов</div>
+        </div>
+        <div class="metric">
+          <div class="metric-val">0.3%</div>
+          <div class="metric-lbl">Доля катег.</div>
+        </div>
+        <div class="metric">
+          <div class="metric-val">—</div>
+          <div class="metric-lbl">Брендов</div>
+        </div>
+        <div class="metric">
+          <div class="metric-val" title="">—</div>
+          <div class="metric-lbl">Топ-3 доля</div>
+        </div>
+      </div>
+
+      <div class="subtabs">
+        <div class="subtab active" data-st="reason">Обоснование</div>
+        <div class="subtab" data-st="season">Сезонность</div>
+        <div class="subtab" data-st="skus">Топ артикулы</div>
+      </div>
+
+      <div class="subtab-content active" data-st="reason">
+        <div class="reason-block good"><strong>✓ Почему рекомендуем</strong>Несмотря на падение выручки, ниша сохраняет высокую маржинальность с средним чеком 2276 ₽, что на 29% выше предыдущего сезона. Выручка на артикул составляет 8,1 млн ₽, что свидетельствует о потенциале при правильном подходе.</div>
+        <div class="reason-block bad"><strong>⚠ Риски</strong>Критическое сокращение количества артикулов (с 7 до 3) и падение выручки на 35% указывает на высокую турбулентность ниши. Низкая доля в категории (0.26%) и статус P3 от системы требуют осторожного входа с тщательным анализом.</div>
+      </div>
+
+      <div class="subtab-content" data-st="season">
+        <div class="seasonality"><canvas id="chart-трубы" data-points='{"labels": ["фев", "мар", "апр", "май", "июн", "июл"], "values": [10586234.0, 13850074.0, 0.0, 0.0, 0.0, 0.0]}'></canvas></div>
+      </div>
+
+      <div class="subtab-content" data-st="skus">
+        <div class="top-skus">
+        
+          <a class="sku" href="https://www.wildberries.ru/catalog/266375157/detail.aspx" target="_blank" rel="noopener">
+            <img src="https://basket-17.wbbasket.ru/vol2663/part266375/266375157/images/big/1.webp" alt="" loading="lazy" onerror="this.style.display='none'">
+            <div class="sku-info">
+              <div class="sku-rev">2.9 M ₽</div>
+              <div class="sku-brand">—</div>
+            </div>
+          </a>
+        
+        </div>
+      </div>
+    </article>
+  
+    <article class="card" data-priority="" data-niche="прочее">
+      <div class="card-head">
+        <div>
+          <div class="card-title">прочее</div>
+          <div class="card-sub">Прочее · Прочее / не классифицировано</div>
+        </div>
+        <div class="prio-pill prio-">—</div>
+      </div>
+
+      
+      <div class="badges">
+        <div class="badge purple">Высокий чек 2187₽</div><div class="badge green">Открытая ниша</div><div class="badge green">Лидер 227.7млн</div><div class="badge ">Рассмотреть</div>
+      </div>
+      
+
+      <div class="metrics">
+        <div class="metric">
+          <div class="metric-val down">-55%</div>
+          <div class="metric-lbl">Рост выручки</div>
+        </div>
+        <div class="metric">
+          <div class="metric-val">227 700 000 ₽</div>
+          <div class="metric-lbl">Выручка 24/25</div>
+        </div>
+        <div class="metric">
+          <div class="metric-val">2 187 ₽</div>
+          <div class="metric-lbl">Ср.чек</div>
+        </div>
+        <div class="metric">
+          <div class="metric-val">6 153 125 ₽</div>
+          <div class="metric-lbl">Выр/арт</div>
+        </div>
+        <div class="metric">
+          <div class="metric-val">37</div>
+          <div class="metric-lbl">Артикулов</div>
+        </div>
+        <div class="metric">
+          <div class="metric-val">2.4%</div>
+          <div class="metric-lbl">Доля катег.</div>
+        </div>
+        <div class="metric">
+          <div class="metric-val">—</div>
+          <div class="metric-lbl">Брендов</div>
+        </div>
+        <div class="metric">
+          <div class="metric-val" title="">—</div>
+          <div class="metric-lbl">Топ-3 доля</div>
+        </div>
+      </div>
+
+      <div class="subtabs">
+        <div class="subtab active" data-st="reason">Обоснование</div>
+        <div class="subtab" data-st="season">Сезонность</div>
+        <div class="subtab" data-st="skus">Топ артикулы</div>
+      </div>
+
+      <div class="subtab-content active" data-st="reason">
+        <div class="reason-block good"><strong>✓ Почему рекомендуем</strong>Высокий средний чек в 2187₽ делает нишу привлекательной для маржинальных позиций. Выручка на артикул составляет 6.1 млн ₽, что говорит о концентрации на качественных и востребованных моделях. Несмотря на сокращение количества артикулов, ниша сохраняет потенциал для входа.</div>
+        <div class="reason-block bad"><strong>⚠ Риски</strong>Существенное падение выручки на 54.6% сигнализирует о серьёзной турбулентности сегмента. Резкое сокращение количества артикулов с 171 до 37 может указывать на системные проблемы в нише. Отсутствие данных о лидерах и брендах усложняет стратегическое планирование.</div>
+      </div>
+
+      <div class="subtab-content" data-st="season">
+        <div class="seasonality"><canvas id="chart-прочее" data-points='{"labels": ["фев", "мар", "апр", "май", "июн", "июл"], "values": [45442505.0, 0.0, 0.0, 14289975.0, 82579998.0, 85353153.0]}'></canvas></div>
+      </div>
+
+      <div class="subtab-content" data-st="skus">
+        <div class="top-skus">
+        
+          <a class="sku" href="https://www.wildberries.ru/catalog/391907776/detail.aspx" target="_blank" rel="noopener">
+            <img src="https://basket-23.wbbasket.ru/vol3919/part391907/391907776/images/big/1.webp" alt="" loading="lazy" onerror="this.style.display='none'">
+            <div class="sku-info">
+              <div class="sku-rev">31.9 M ₽</div>
+              <div class="sku-brand">—</div>
+            </div>
+          </a>
+        
+          <a class="sku" href="https://www.wildberries.ru/catalog/388432573/detail.aspx" target="_blank" rel="noopener">
+            <img src="https://basket-22.wbbasket.ru/vol3884/part388432/388432573/images/big/1.webp" alt="" loading="lazy" onerror="this.style.display='none'">
+            <div class="sku-info">
+              <div class="sku-rev">23.9 M ₽</div>
+              <div class="sku-brand">—</div>
+            </div>
+          </a>
+        
+          <a class="sku" href="https://www.wildberries.ru/catalog/354903095/detail.aspx" target="_blank" rel="noopener">
+            <img src="https://basket-21.wbbasket.ru/vol3549/part354903/354903095/images/big/1.webp" alt="" loading="lazy" onerror="this.style.display='none'">
+            <div class="sku-info">
+              <div class="sku-rev">7.6 M ₽</div>
+              <div class="sku-brand">—</div>
+            </div>
+          </a>
+        
+          <a class="sku" href="https://www.wildberries.ru/catalog/275084804/detail.aspx" target="_blank" rel="noopener">
+            <img src="https://basket-17.wbbasket.ru/vol2750/part275084/275084804/images/big/1.webp" alt="" loading="lazy" onerror="this.style.display='none'">
+            <div class="sku-info">
+              <div class="sku-rev">7.4 M ₽</div>
+              <div class="sku-brand">—</div>
+            </div>
+          </a>
+        
+          <a class="sku" href="https://www.wildberries.ru/catalog/234753038/detail.aspx" target="_blank" rel="noopener">
+            <img src="https://basket-15.wbbasket.ru/vol2347/part234753/234753038/images/big/1.webp" alt="" loading="lazy" onerror="this.style.display='none'">
+            <div class="sku-info">
+              <div class="sku-rev">6.8 M ₽</div>
+              <div class="sku-brand">—</div>
+            </div>
+          </a>
+        
+        </div>
+      </div>
+    </article>
+  
+  </div>
+  <div class="empty" id="empty" style="display:none">Ниш с таким приоритетом нет</div>
+</main>
+
+<script>
+const grid = document.getElementById('grid');
+const empty = document.getElementById('empty');
+
+document.querySelectorAll('.tabs .tab').forEach(t => {
+  t.addEventListener('click', () => {
+    document.querySelectorAll('.tabs .tab').forEach(x => x.classList.remove('active'));
+    t.classList.add('active');
+    const f = t.dataset.filter;
+    let visible = 0;
+    document.querySelectorAll('.card').forEach(c => {
+      const ok = (f === 'all') || (c.dataset.priority === f);
+      c.style.display = ok ? '' : 'none';
+      if (ok) visible++;
+    });
+    empty.style.display = visible ? 'none' : 'block';
+  });
+});
+
+document.querySelectorAll('.card').forEach(card => {
+  card.querySelectorAll('.subtab').forEach(st => {
+    st.addEventListener('click', () => {
+      const key = st.dataset.st;
+      card.querySelectorAll('.subtab').forEach(x => x.classList.toggle('active', x.dataset.st === key));
+      card.querySelectorAll('.subtab-content').forEach(x => x.classList.toggle('active', x.dataset.st === key));
+      if (key === 'season') {
+        const canvas = card.querySelector('canvas');
+        if (canvas && !canvas.dataset.rendered) {
+          const pts = JSON.parse(canvas.dataset.points);
+          new Chart(canvas, {
+            type: 'line',
+            data: { labels: pts.labels, datasets: [{
+              label: 'Выручка, ₽',
+              data: pts.values,
+              borderColor: '#3b82f6',
+              backgroundColor: 'rgba(59,130,246,.1)',
+              borderWidth: 2,
+              fill: true,
+              tension: .3,
+              pointRadius: 4
+            }] },
+            options: {
+              responsive: true,
+              plugins: { legend: { display: false } },
+              scales: {
+                y: { ticks: { callback: v => (v/1_000_000).toFixed(1)+' M' }, beginAtZero: true },
+                x: { grid: { display: false } }
+              }
+            }
+          });
+          canvas.dataset.rendered = '1';
+        }
+      }
+    });
+  });
+});
+</script>
+</body>
+</html>
